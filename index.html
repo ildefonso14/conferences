@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find your class</title>
+<meta name="description" content="Class times, places and walking directions for the Florida Fire and EMS Conference training grounds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121013">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+body{background:#f4f2ed;color:#262328;font:500 18px/1.3 "Barlow Semi Condensed",Bahnschrift,"Arial Narrow",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #1f5fa8;outline-offset:2px}
+.head h1{outline:0}
+.top{background:#121013;color:#fff;border-bottom:3px solid #c31f3c}
+.wrap{max-width:560px;margin:0 auto}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.top img{display:block;height:50px}.top .patch{height:48px}
+.tools{position:sticky;top:0;z-index:2;background:#f4f2ed;box-shadow:0 1px 0 #d9d5cd}
+.tools .wrap{padding:10px 12px;display:grid;gap:10px}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.days button{min-height:52px;border-radius:8px;background:#e6e2da;line-height:1.1;font-weight:600}
+.days b{display:block;font-size:20px}.days button[aria-pressed=true]{background:#c31f3c;color:#fff}
+.find{display:flex;gap:8px}
+.find input{flex:1;min-width:0;height:48px;border:1px solid #8d868b;border-radius:8px;background:#fff;padding:0 14px}
+.find input::placeholder{color:#6a6268}
+.find button{height:48px;padding:0 14px;border-radius:8px;background:#262328;color:#fff;font-weight:600;white-space:nowrap}
+.find button[aria-pressed=true]{background:#c31f3c}
+main{padding:0 12px 40px}
+h2{font-size:22px;font-weight:700;padding:22px 4px 8px;display:flex;align-items:center;gap:10px}
+h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:1px 8px;background:#dcd8cf}h2 .now{background:#c31f3c;color:#fff}
+.row{display:flex;background:#fff;border-radius:10px;margin-bottom:6px}
+.row a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 12px;color:inherit;text-decoration:none;border-radius:10px}
+.row b{display:block;font-size:20px;line-height:1.15;font-weight:600}.row a>span:last-child span{color:#5d565b}
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#262328;color:#fff;font-size:22px;font-weight:700}
+.nums{flex:none;display:flex}.nums .num+.num{margin-left:-6px;box-shadow:0 0 0 2px #fff}.nums:has(.num+.num) .num{width:34px;height:34px;font-size:19px}
+.part{padding:22px 16px 10px;font-size:22px;font-weight:700}
+.star{flex:none;width:52px;min-height:52px;display:grid;place-items:center}
+.star svg{width:26px;height:26px;fill:none;stroke:#6a6268;stroke-width:1.8;stroke-linejoin:round}.star[aria-pressed=true] svg{fill:#c31f3c;stroke:#c31f3c}
+.lunch{margin:14px 0 0;padding:10px 14px;background:#e6e2da;border-radius:8px;font-weight:600}
+.none{padding:36px 8px;text-align:center;color:#5d565b}
+.sample{padding:14px 4px 0;color:#5d565b}
+#one{padding-bottom:48px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0}
+.nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:#1f5fa8;font-weight:600;text-decoration:none}
+.nav .star{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600}
+.head{padding:4px 16px 18px}
+.head h1{font-size:34px;line-height:1.08;font-weight:700;text-wrap:balance}
+.head p{font-size:21px;margin-top:6px}
+.place{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#262328;color:#fff}
+.place .num{width:52px;height:52px;font-size:30px;background:#c31f3c}
+.place b{display:block;font-size:27px;line-height:1.1;font-weight:700}.place span span{font-size:20px;color:#f0b9c5}
+.place em{margin-left:auto;font-style:normal;font-weight:600;color:#8fc1f5;white-space:nowrap}
+.map{display:block;width:100%;background:#4c6a34}
+.map text{font-family:inherit;font-weight:700}
+.dash{animation:walk 1s linear infinite}@keyframes walk{to{stroke-dashoffset:var(--o)}}
+.how{padding:16px;background:#fff}.how b{display:block;font-weight:700;margin-bottom:2px}
+.model{position:relative;background:#262328;overflow:hidden}
+.model div{position:relative;max-width:400px;margin:-24px auto}
+.model img,.model svg{display:block;width:100%;height:auto}.model img~svg{position:absolute;inset:0;height:100%}
+.row .num.tba{background:#8d868b}.soon{padding:16px;background:#fff}
+.model text{font-family:inherit;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="art/logo.webp" alt="Florida Fire and EMS Conference"><img class="patch" src="art/patch.webp" alt="Orange County Fire Rescue Training"></div></header>
+<div id="all">
+<div class="tools"><div class="wrap"><div class="days" role="group" aria-label="Day"></div><div class="find"><input type="search" id="q" placeholder="Search classes or places" aria-label="Search classes or places" autocomplete="off"><button id="mine" aria-pressed="false">My classes</button></div></div></div>
+<main class="wrap" id="list"></main>
+</div>
+<main class="wrap" id="one" style="padding-left:0;padding-right:0" hidden></main>
+<script type="text/plain" id="schedule">
+4 | 08:00 | 17:00 | 3-1 + 3-2 | 1st and 10 Engine
+4 | 08:00 | 17:00 | 3-3 | Grip-It-N-Rip-It
+4 | 08:00 | 17:00 | 2-1 + 2-2 | Inside/Out
+4 | 08:00 | 17:00 | 1-1 + 1-2 | The Grab Factory
+4 | 08:00 | 17:00 | 2-4 + 4 | Thermal Imaging: The Operational Environment (Live Fire)
+4 | 08:00 | 12:00 | 13 | Aerial Rigging for Truck Companies
+4 | 08:00 | 12:00 | 9 | The First 15: Engine Company Ops at Haz Mat Incidents
+4 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents
+4 | 13:00 | 17:00 | 1-R + 2-R | Artificial High Directionals
+4 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue
+5 | 08:00 | 17:00 | 3-1 + 3-2 | 1st and 10 Engine
+5 | 08:00 | 17:00 | 3-3 | Grip-It-N-Rip-It
+5 | 08:00 | 17:00 | 2-1 + 2-2 | Inside/Out
+5 | 08:00 | 17:00 | 1-1 + 1-2 | The Grab Factory
+5 | 08:00 | 17:00 | 2-4 + 4 | Thermal Imaging: The Operational Environment (Live Fire)
+5 | 08:00 | 17:00 | 14 | NFPA 1850 PPE Training: Supporting Compliant PPE Programs
+5 | 08:00 | 12:00 | 13 | Aerial Rigging for Truck Companies
+5 | 08:00 | 12:00 | 9 | The First 15: Engine Company Ops at Haz Mat Incidents
+5 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents
+5 | 13:00 | 17:00 | 1-R + 2-R | Artificial High Directionals
+5 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue
+</script>
+<script>
+{
+const ART=k=>`art/${k.replace("+","_")}.webp`, SAMPLE=false, META={"view":{"x":0,"y":-20,"w":3460,"pxw":1448,"pxh":636},"over":{"1":[224,153.33333333333334,100,224],"2":[429.3333333333333,154.66666666666666,100,208.66666666666666],"3":[615.3333333333334,190,128.66666666666666,183.33333333333334],"4":[752,162.66666666666666,303.3333333333333,257.3333333333333],"5":[1076,175.33333333333334,178,316.6666666666667],"6":[1286,181.33333333333334,146.66666666666666,174],"7":[40.666666666666664,162.66666666666666,134.66666666666666,250],"8":[147.33333333333334,456,134,128.66666666666666],"9":[343.3333333333333,458,127.33333333333333,86.66666666666667],"10":[464.6666666666667,450.6666666666667,169.33333333333334,95.33333333333333],"11":[638,442,166.66666666666666,167.33333333333334],"12":[857.3333333333334,477.3333333333333,180,158.66666666666666],"1-1":[230.66666666666666,230,86.66666666666667,147.33333333333334],"1-2":[224,214.66666666666666,92.66666666666667,148],"1-3":[224,200,92.66666666666667,147.33333333333334],"1-4":[231.33333333333334,184.66666666666666,92.66666666666667,148],"1-5":[231.33333333333334,170,92.66666666666667,147.33333333333334],"1-R":[230,153.33333333333334,88,134.66666666666666],"2-1":[436,215.33333333333334,86.66666666666667,148],"2-2":[436.6666666666667,200.66666666666666,92.66666666666667,147.33333333333334],"2-3":[436.6666666666667,185.33333333333334,92.66666666666667,147.33333333333334],"2-4":[429.3333333333333,170.66666666666666,92.66666666666667,147.33333333333334],"2-5":[429.3333333333333,165.33333333333334,92.66666666666667,137.33333333333334],"2-R":[435.3333333333333,154.66666666666666,88,133.33333333333334],"3-1":[615.3333333333334,218.66666666666666,126.66666666666667,154.66666666666666],"3-2":[615.3333333333334,204.66666666666666,128.66666666666666,162],"3-3":[615.3333333333334,190,128,164],"3-R":[616.6666666666666,200,118,130],"1-1+2":[224,214.66666666666666,93.33333333333333,162.66666666666666],"2-1+2":[436,200.66666666666666,93.33333333333333,162.66666666666666],"3-1+2":[615.3333333333334,204.66666666666666,128.66666666666666,168.66666666666666]},"tags":{"1":[[163.1,401.2],[163.1,347.2],[163.1,293.3],[163.1,239.3],[163.1,185.3]],"2":[[147.4,408.5],[147.4,354.6],[147.4,300.6],[147.4,246.6],[147.4,192.6]],"3":[[140.4,320.8],[140.4,276],[140.4,231.2]]}}, V=META.view;
+// Used by both the TV page and the phone page, so places, walks and class times always match.
+// Place names, where each label sits on the map, and the walk to it from the TV. The last number is extra feet the shortened back lot hides.
+const P={1:['Tower 1',290,142,'H256V410'],2:['Tower 2',480,142,'H480V410'],3:['Burn Building',676,394,'H676V416'],4:['Prop Field',868,164,'H868V390'],5:['CPAT Building',1122,500,'H1094'],6:['Extrication Field',1322,118,'H1045V168H1290V206',118],7:['Large Pavilion',110,158,''],8:['Spec Ops Pavilion',214,604,'H211V482'],9:['Hazmat Pad',392,560,'H400V482'],10:['Rubble Pile',565,560,'H552V482'],11:['Collapse Prop',724,616,'H706V482'],12:['Trench',947,616,'H928V478L946 498V512'],14:['Education Building',158,492,'H2',630]};
+// The Education Building is west of the map, so its walk runs off the left edge. Its classroom goes after the dash in schedule.txt, like 14-Classroom 3.
+const AWAY=k=>+k===14;META.over[14]=[0,424,3,32];const keyOf=a=>a.p+(a.f&&!AWAY(a.p)?'-'+a.f:'');
+// The TV hangs in the middle of the Large Pavilion. Every walk goes out to the road (y 440), then left or right.
+const HERE=[108,292], HIGH={1:5,2:5,3:3};
+// Red boxes from areas.txt become places too. Their walk follows the road, then turns to the box.
+for(const [n,name,x,y,w,h] of [[13,"Aerial Rigging",236,372,222,98]]){const cx=x+w/2,at=x<=108&&x+w>=108&&y<=292&&y+h>=292;/* keep the label clear of the walk to Tower 1 */const lx=y>330&&y<410&&cx>160&&cx<366?366:cx;P[n]=[name,lx,y+22,at?'':y<=440&&y+h>=440?x<=108&&x+w>=108?'':`H${x>108?x:x+w}`:cx>1060&&y<400?`H1045V168H${cx}V${y>168?y:y+h}`:`H${cx}V${y>440?y:y+h}`,0,[x,y,w,h]];META.over[n]=[x,y,w,h]}
+const box=p=>P[p]?.[5];
+// Names of the props on the Prop Field: [name, spot on the map, label on the close-up, end of its line].
+const PROPS=[['Flashover simulator',868,205,200,92,220,192],['Fuel spill fire',920,282,378,140,268,250],['Propane tanks',1010,310,372,452,366,318],['Pressure vessel',850,341,88,398,126,300],['Vehicle fire',916,402,184,446,160,334],['Tanker',988,396,290,482,262,350],['Burn trailer',838,313,76,128,100,178]];
+const propTags=()=>`<svg viewBox="0 0 456 560" aria-hidden="true">${PROPS.map(([n,,,x,y,a,b])=>`<path d="M${x} ${y<b?y+8:y-22}L${a} ${b}" stroke="#fff" stroke-width="2"/><circle cx="${a}" cy="${b}" r="4" fill="#fff"/><text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">${n}</text>`).join('')}</svg>`;
+// The close-up of a red box is a crop of the map around it.
+const entrance=()=>`<svg viewBox="0 0 456 560" aria-hidden="true"><path d="M258 325V462" stroke="#fff" stroke-width="2"/><circle cx="258" cy="325" r="4" fill="#fff"/><text x="258" y="488" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">Main entrance</text></svg>`;
+const boxPic=(p,src)=>{const [x,y,w,h]=box(p),W=Math.min(518,Math.max(270,w*1.35,h*1.35*.814)),H=W/.814,X=Math.max(0,Math.min(1448-W,x+w/2-W/2)),Y=Math.max(0,Math.min(636-H,y+h/2-H/2));return `<svg xmlns="http://www.w3.org/2000/svg" width="456" height="560" viewBox="0 0 456 560"><defs><clipPath id="c"><rect x="24" y="30" width="408" height="500" rx="10"/></clipPath></defs><g clip-path="url(#c)"><svg x="24" y="30" width="408" height="500" viewBox="${X} ${Y} ${W} ${H}" preserveAspectRatio="xMidYMid slice"><image href="${src}" width="1448" height="636"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d01c3c" fill-opacity=".7"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#c31f3c" stroke-width="3"/></svg></g></svg>`};
+const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mins=s=>{const [h,m]=s.split(':');return h*60+ +m};
+const clock=m=>{m=Math.floor(m);const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' AM':' PM')};
+const span=c=>clock(c.s).replace(/ (AM|PM)$/,(m,x)=>x===clock(c.e).slice(-2)?'':m)+' to '+clock(c.e);
+const DAYS={4:'Monday',5:'Tuesday',6:'Wednesday',7:'Thursday',8:'Friday'};
+const ALL=$('#schedule').textContent.trim().split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r.length>4&&(r[3]==='?'||P[parseInt(r[3])])).map(r=>{let at=r[3]==='?'?[]:r[3].split(/[+>]/).map(x=>{const [p,f='']=x.trim().split('-');return{p:+p,f}});
+ // Two floors of one building used together are shown as one stop.
+ const [a,b]=at,two=b&&a.p===b.p&&!r[3].includes('>')&&a.f+'+'+b.f;if(two&&META.over[a.p+'-'+two])at=[{p:a.p,f:two}];return{d:+r[0],s:mins(r[1]),e:mins(r[2]),...(at[0]||{p:99,f:''}),at,then:r[3].includes('>'),c:r[4]}}).sort((a,b)=>a.d-b.d||a.s-b.s||a.p-b.p||(a.f<b.f?-1:1));
+const LUNCH='Lunch is around noon. Times vary by class.';
+const floor=c=>AWAY(c.p)?c.f||'Classroom to be announced':c.f==='R'?'Roof':c.f.includes('+')?'Floors '+c.f.replace('+',' and '):c.f?'Floor '+c.f:'';
+const hasFloor=(a,f)=>a.f.split('+').includes(f);
+// One place, or two: 'Tower 1, Floor 3 and Prop Field', or 'then' when the class moves.
+const spot=a=>P[a.p][0]+(AWAY(a.p)&&!a.f?', room TBA':a.f?', '+floor(a):'');
+const where=c=>{const [a,b]=c.at;return !a?'Place to be announced':b&&a.p===b.p&&+a.f&&+b.f?`${P[a.p][0]}, ${c.then?'Floor':'Floors'} ${a.f}${c.then?', then ':' and '}${b.f}`:c.at.map(spot).join(c.then?', then ':' and ')};
+const nums=c=>`<span class="nums">${c.at.length?[...new Set(c.at.map(a=>a.p))].map(p=>`<span class="num">${p}</span>`).join(''):'<span class="num tba">?</span>'}</span>`;
+// What to say about the other place while showing place i.
+const other=(c,i)=>c.at.length<2?'':c.then?(i?'Second place. Starts at ':'Starts here, then ')+spot(c.at[1-i]):'Also at '+spot(c.at[1-i]);
+const path=k=>P[k][3]&&`M${HERE}V440${P[k][3]}`;
+// Walking time at an easy 260 feet a minute, measured along the route at the true scale of the aerial photos. 0 means it is right at the TV.
+const minutes=k=>{if(!path(k))return 0;const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',path(k));const ft=60+e.getTotalLength()*V.w/V.pxw/3.74+(P[k][4]||0);return Math.max(1,Math.round(ft/260))};
+
+// How to walk there from the TV, facing the road.
+const HOW={1:'Go to the road and turn left. It is the first tower on your left.',2:'Go to the road and turn left. It is the second tower on your left.',3:'Go to the road and turn left. It is on your left, after both towers.',4:'Go to the road and turn left. It is on your left, after the Burn Building.',5:'Go to the road, turn left and follow it to the end. It is the large building with solar panels.',13:'Go to the road. It is just to your left, between Tower 1 and the Hazmat Pad.',14:'Go to the road and turn right. Walk past the parking lot to the Education Building. The main entrance is under the red wall.',6:'Go to the road and turn left. Turn left again just before the CPAT Building, then go around behind it.',7:'You are there if you just scanned the TV. It is the large open pavilion with solar panels.',8:'Go straight across the road from the Large Pavilion.',9:'Go to the road and turn left. It is on your right, just after the Spec Ops Pavilion.',10:'Go to the road and turn left. It is on your right, after the Hazmat Pad.',11:'Go to the road and turn left. It is on your right, after the Rubble Pile.',12:'Go to the road and turn left. It is on your right, after the Collapse Prop.'};
+ALL.forEach(c=>c.id=[c.d,c.s,c.at.map(a=>a.p+a.f).join('+'),c.c.toLowerCase().replace(/[^a-z0-9]+/g,'-')].join('_'));
+// Conference time is Florida time, whatever the phone is set to. ?day=5&t=600 previews a moment.
+const q=new URLSearchParams(location.search);
+const now=()=>{if(q.has('day'))return{d:+q.get('day'),m:+q.get('t')||0};const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),y=n.getFullYear(),in_=y===2027&&n.getMonth()===0;return{d:in_?n.getDate():y>=2027?99:0,m:n.getHours()*60+n.getMinutes()}};
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('conference-classes')||'[]'))}catch{}
+const OPEN=[...new Set(ALL.map(c=>c.d))];
+let day=OPEN.find(d=>d>=now().d)||OPEN[OPEN.length-1], mine=false, back=0;
+const starOn=(b,id)=>{const on=!saved.has(id);on?saved.add(id):saved.delete(id);try{localStorage.setItem('conference-classes',JSON.stringify([...saved]))}catch{}b.setAttribute('aria-pressed',on);const t=b.querySelector('span');if(t)t.textContent=on?'Saved':'Save'};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.900 6.300.700-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.700z"/></svg>';
+const row=c=>`<div class="row"><a href="#${esc(c.id)}">${nums(c)}<span><b>${esc(c.c)}</b><span>${where(c)}</span></span></a><button class="star" data-id="${esc(c.id)}" aria-pressed="${saved.has(c.id)}" aria-label="Save ${esc(c.c)}">${STAR}</button></div>`;
+function list(){
+ const n=now(), words=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean), wide=mine||words.length;
+ $('.days').innerHTML=OPEN.map(d=>`<button data-day="${d}" aria-pressed="${!wide&&+d===day}" aria-label="${DAYS[d]}, January ${d}">${DAYS[d].slice(0,3)}<b>${d}</b></button>`).join('');
+ $('#mine').setAttribute('aria-pressed',mine);
+ const hits=ALL.filter(c=>(wide||c.d===day)&&(!mine||saved.has(c.id))&&words.every(w=>(c.c+' '+where(c)+' '+DAYS[c.d]).toLowerCase().includes(w)));
+ const g=new Map();for(const c of hits){const k=[c.d,c.s,c.e].join();g.has(k)||g.set(k,[]);g.get(k).push(c)}
+ const state=c=>c.d<n.d||c.d===n.d&&c.e<=n.m?2:c.d===n.d&&c.s<=n.m?1:0;
+ // Classes that are over drop to the bottom.
+ const groups=[...g.values()].sort((a,b)=>(state(a[0])===2)-(state(b[0])===2));
+ $('#list').innerHTML=(SAMPLE?'<p class="sample">These are sample classes. The real schedule is coming.</p>':'')+(wide?'':`<p class="lunch">${LUNCH}</p>`)+(groups.map(l=>{const s=state(l[0]);return `<h2>${wide?DAYS[l[0].d]+', ':''}${span(l[0])}${s===1?'<i class="now">Now</i>':s===2?'<i>Ended</i>':''}</h2>${l.map(row).join('')}`}).join('')||`<p class="none">${mine&&!words.length?'Tap the star beside a class to keep it here.':mine?'None of your saved classes match.':words.length?'No classes match. Try a shorter word.':'No classes on '+DAYS[day]+'.'}</p>`);
+}
+/* The map zooms to the walk, and labels stay the same size on screen at any zoom. */
+function map(c){
+ const key=keyOf(c), o=META.over[key], all=META.over[c.p], pts=[[60,250],[160,470],[all[0],all[1]],[all[0]+all[2],all[1]+all[3]]], r=path(c.p);
+ if(c.p===6)pts.push([1045,150]);
+ let x0=Math.min(...pts.map(p=>p[0]))-40,x1=Math.max(...pts.map(p=>p[0]))+40,y0=Math.min(...pts.map(p=>p[1]))-40,y1=Math.max(...pts.map(p=>p[1]))+40;
+ let w=Math.max(520,x1-x0),h=Math.min(V.pxh,Math.max(y1-y0,w/1.25));w=Math.min(V.pxw,w);
+ const mid=(a,b,s,m)=>Math.max(0,Math.min(m-s,(a+b-s)/2));x0=mid(x0,x1,w,V.pxw);y0=mid(y0,y1,h,V.pxh);
+ const u=w/Math.min(560,document.documentElement.clientWidth), seg=[];
+ if(r){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',r);const L=e.getTotalLength();for(let i=0;i<=80;i++){const p=e.getPointAtLength(L*i/80);seg.push([p.x,p.y])}}
+ const used=[];
+ const label=(text,[rx,ry,rw,rh],fill,num)=>{const lw=(text.length*8.2+(num?48:24))*u,lh=32*u,g=9*u,e=5*u,cx=rx+rw/2,cy=ry+rh/2,fx=x=>Math.max(x0+e,Math.min(x0+w-lw-e,x));
+  const spots=[[fx(cx-lw/2),ry+rh+g],[fx(cx-lw/2),ry-lh-g],[rx+rw+g,cy-lh/2],[rx-lw-g,cy-lh/2],[fx(cx-lw/2),y0+h-lh-e],[fx(cx-lw/2),y0+e]];
+  const hit=([x,y])=>(x<x0+e/2||x+lw>x0+w-e/2||y<y0+e/2||y+lh>y0+h-e/2?1000:0)+seg.filter(([a,b])=>a>x-e&&a<x+lw+e&&b>y-e&&b<y+lh+e).length+used.filter(([a,b,c,d])=>x<a+c&&x+lw>a&&y<b+d&&y+lh>b).length*500;
+  const [,[x,y],i]=spots.map((s,i)=>[hit(s)*2+(i>3?3:i*.1),s,i]).sort((a,b)=>a[0]-b[0])[0];used.push([x,y,lw,lh]);
+  // A small pointer from the label to its place.
+  const a=Math.max(x+16*u,Math.min(x+lw-16*u,cx)),t=8*u,m=y+lh/2,tip=[[a-t,y+1,a+t,y+1,a,y-t],[a-t,y+lh-1,a+t,y+lh-1,a,y+lh+t],[x+1,m-t,x+1,m+t,x-t,m],[x+lw-1,m-t,x+lw-1,m+t,x+lw+t,m]][i];
+  return `${tip?`<polygon points="${tip}" fill="${fill}"/>`:''}<rect x="${x}" y="${y}" width="${lw}" height="${lh}" rx="${7*u}" fill="${fill}"/>${num?`<circle cx="${x+17*u}" cy="${y+16*u}" r="${12*u}" fill="#fff"/><text x="${x+17*u}" y="${y+21.5*u}" font-size="${16*u}" text-anchor="middle" fill="${fill}">${num}</text>`:''}<text x="${x+(num?34*u+(lw-42*u)/2:lw/2)}" y="${y+22*u}" font-size="${18*u}" text-anchor="middle" fill="#fff">${text}</text>`};
+ const img=(k,[x,y,a,b])=>`<image href="${ART(k)}" x="${x}" y="${y}" width="${a}" height="${b}"/>`;
+ const line=r?`<path d="${r}" fill="none" stroke="#fff" stroke-width="${8*u}" stroke-linejoin="round" stroke-linecap="round"/><path class="dash" style="--o:${-15*u}px" d="${r}" fill="none" stroke="#1f5fa8" stroke-width="${4.5*u}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${7*u} ${8*u}"/><circle cx="${HERE[0]}" cy="${HERE[1]}" r="${8*u}" fill="#1f5fa8" stroke="#fff" stroke-width="${3*u}"/>${AWAY(c.p)?`<path d="M${2*u} 440l${17*u} ${-11*u}v${22*u}z" fill="#1f5fa8" stroke="#fff" stroke-width="${2.5*u}"/>`:''}`:'';
+ const to=label(P[c.p][0],all,'#c31f3c',c.p), from=r?label('Start at the TV',[HERE[0]-9*u,HERE[1]-9*u,18*u,18*u],'#1f5fa8'):'';
+ return `<svg class="map" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="Map from the TV at the Large Pavilion to ${P[c.p][0]}">${img('map',[0,0,V.pxw,V.pxh])}${box(c.p)?`<rect x="${o[0]}" y="${o[1]}" width="${o[2]}" height="${o[3]}" fill="#d01c3c" fill-opacity=".7" stroke="#a01028" stroke-width="${2*u}"/>`:AWAY(c.p)?'':img('on-'+key,o)}${line}${from}${to}</svg>`;
+}
+// One place: heading, map, directions and close-up.
+function place(c){
+ const m=minutes(c.p), key=keyOf(c);
+ const up=c.f.includes('+')?` The class uses ${floor(c).toLowerCase()}.`:c.f==='R'?' Then take the stairs up to the roof.':+c.f>1?` Then take the stairs up to floor ${c.f}.`:'';
+ const tags=HIGH[c.p]?`<svg viewBox="0 0 456 560" aria-hidden="true">${META.tags[c.p].map(([x,y],i)=>{const hot=!c.f||hasFloor(c,String(i+1));return `<path d="M74 ${y}H${x-6}" stroke="#77717b" stroke-width="2"/><circle cx="48" cy="${y}" r="24" fill="${hot?'#c31f3c':'#4a454d'}"/><text x="48" y="${y+11}" text-anchor="middle" font-size="31" fill="#fff">${i+1}</text>`}).join('')}</svg>`:'';
+ return `<div class="place"><span class="num">${c.p}</span><span><b>${P[c.p][0]}</b><span>${floor(c)}</span></span><em>${m?m+' min walk':''}</em></div>
+ ${map(c)}<div class="how"><b>From the TV at the Large Pavilion</b>${HOW[c.p]||'Follow the blue line to the red box.'}${up}</div>
+ <div class="model"><div>${box(c.p)?boxPic(c.p,ART('map')):`<img src="${ART('close-'+key)}" width="456" height="560" alt="${P[c.p][0]}${c.f?' with '+floor(c).toLowerCase()+' in red':''}">`}${c.p===4?propTags():AWAY(c.p)?entrance():tags}</div></div>`;
+}
+function one(c){
+ const on=saved.has(c.id);
+ $('#one').innerHTML=`<div class="nav"><a href="#">&#8249;&nbsp; All classes</a><button class="star" data-id="${esc(c.id)}" aria-pressed="${on}">${STAR}<span>${on?'Saved':'Save'}</span></button></div>
+ <div class="head"><h1 tabindex="-1">${esc(c.c)}</h1><p>${DAYS[c.d]}, January ${c.d}<br>${span(c)}</p>${c.s<720&&c.e>720?`<p>${LUNCH}</p>`:''}</div>
+ ${c.at.length?'':'<p class="soon">The place for this class will be posted here soon.</p>'}${c.at.map((a,i)=>(c.at.length>1?`<h2 class="part">${c.then?(i?'Then go to':'Start here'):(i?'Second place':'First place')}</h2>`:'')+place(a)).join('')}`;
+}
+function show(){
+ let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}
+ const c=ALL.find(c=>c.id===id), was=$('#one').hidden;
+ if(c&&was)back=scrollY;
+ $('#one').hidden=!c;$('#all').hidden=!!c;
+ if(c){one(c);scrollTo(0,0);$('#one h1').focus({preventScroll:true})}else{list();if(!was)scrollTo(0,back)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.id)starOn(b,b.dataset.id);
+ else if(b.dataset.day){day=+b.dataset.day;mine=false;$('#q').value='';list();scrollTo(0,0);$(`[data-day="${day}"]`).focus()}
+ else if(b.id==='mine'){mine=!mine;list();scrollTo(0,0)}});
+$('#one').addEventListener('click',e=>{if(e.target.closest('.nav a')){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show()}});
+$('#q').addEventListener('input',()=>{list();scrollTo(0,0)});
+addEventListener('hashchange',show);addEventListener('popstate',show);
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;const c=ALL.find(c=>'#'+encodeURIComponent(c.id)===location.hash||'#'+c.id===location.hash);if(c)document.querySelectorAll('#one .map').forEach((m,i)=>m.outerHTML=map(c.at[i]))}});
+setInterval(()=>{if(!$('#all').hidden&&!document.activeElement?.closest('.row'))list()},60000);
+show();
+}
+</script>
+</body>
+</html>
