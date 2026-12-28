@@ -1,0 +1,5 @@
+# Conference updates. Lunch times, announcements and review links. Both pages read this file.
+# lunch | 4 or 5 or all | 11:30 | 12:15 | class name
+# news | 4 to 8 or all | what to announce
+# review | class name or all | https://forms.gle/...
+# toilet | name | left top (on the 1448 by 636 map)

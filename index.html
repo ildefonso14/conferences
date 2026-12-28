@@ -20,7 +20,7 @@ button{cursor:pointer;border:0;background:none}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
 .top img{display:block;height:50px}.top .patch{height:48px}
 .tools{position:sticky;top:0;z-index:2;background:#f4f2ed;box-shadow:0 1px 0 #d9d5cd}
-.tools .wrap{padding:10px 12px;display:grid;gap:10px}
+.tools .wrap{padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
 .days button{min-height:52px;border-radius:8px;background:#e6e2da;line-height:1.1;font-weight:600}
 .days b{display:block;font-size:20px}.days button[aria-pressed=true]{background:#c31f3c;color:#fff}
@@ -35,8 +35,8 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 .row{display:flex;background:#fff;border-radius:10px;margin-bottom:6px}
 .row a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0 10px 12px;color:inherit;text-decoration:none;border-radius:10px}
 .row b{display:block;font-size:20px;line-height:1.15;font-weight:600}.row a>span:last-child span{color:#5d565b}
-.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#262328;color:#fff;font-size:22px;font-weight:700}
-.nums{flex:none;display:flex}.nums .num+.num{margin-left:-6px;box-shadow:0 0 0 2px #fff}.nums:has(.num+.num) .num{width:34px;height:34px;font-size:19px}
+.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#262328;color:#fff;font-size:19px;font-weight:700}
+.nums{flex:none;display:flex}.nums .num+.num{margin-left:-6px;box-shadow:0 0 0 2px #fff}.nums:has(.num+.num) .num{width:30px;height:30px;font-size:17px}
 .part{padding:22px 16px 10px;font-size:22px;font-weight:700}
 .star{flex:none;width:52px;min-height:52px;display:grid;place-items:center}
 .star svg{width:26px;height:26px;fill:none;stroke:#6a6268;stroke-width:1.8;stroke-linejoin:round}.star[aria-pressed=true] svg{fill:#c31f3c;stroke:#c31f3c}
@@ -51,7 +51,7 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 .head h1{font-size:34px;line-height:1.08;font-weight:700;text-wrap:balance}
 .head p{font-size:21px;margin-top:6px}
 .place{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#262328;color:#fff}
-.place .num{width:52px;height:52px;font-size:30px;background:#c31f3c}
+.place .num{width:40px;height:40px;font-size:24px;background:#c31f3c}
 .place b{display:block;font-size:27px;line-height:1.1;font-weight:700}.place span span{font-size:20px;color:#f0b9c5}
 .place em{margin-left:auto;font-style:normal;font-weight:600;color:#8fc1f5;white-space:nowrap}
 .map{display:block;width:100%;background:#4c6a34}
@@ -63,6 +63,32 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 .model img,.model svg{display:block;width:100%;height:auto}.model img~svg{position:absolute;inset:0;height:100%}
 .row .num.tba{background:#8d868b}.soon{padding:16px;background:#fff}
 .model text{font-family:inherit;font-weight:700}
+.eat{color:#8a1730;font-weight:600}
+.news{margin:14px 0 0;padding:12px 14px;background:#1f5fa8;color:#fff;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin:12px 16px 0;border-radius:8px;background:#1f5fa8;color:#fff;font-weight:600;text-decoration:none}.btn.red{background:#c31f3c}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#121013;padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs a{display:grid;place-items:center;align-content:center;gap:2px;height:64px;color:#cfc9cd;text-decoration:none;font-weight:600;font-size:16px;border-top:3px solid transparent}
+.tabs a[aria-current]{color:#fff;border-color:#c31f3c}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#site{position:relative;height:calc(100vh - 137px - env(safe-area-inset-bottom));height:calc(100dvh - 137px - env(safe-area-inset-bottom));overflow:hidden;background:#46602f;touch-action:none;user-select:none;-webkit-user-select:none}
+#land{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}#land img,#land svg{position:absolute;display:block;max-width:none}#land svg{left:0;top:0;overflow:visible}
+.pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:34px;padding:0 10px;border-radius:7px;background:#fff;color:#121013;font-size:18px;font-weight:700;line-height:1;box-shadow:0 1px 5px rgba(20,18,22,.6)}
+.pin::before{content:"";position:absolute;inset:-6px 0}
+.pin::after{content:"";position:absolute;left:var(--p,50%);bottom:-8px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top:9px solid #fff}
+.pin.prop{min-height:28px;font-size:16px;font-weight:600;padding:0 8px;background:#2f2b33;color:#fff}.pin.prop::after{border-top-color:#2f2b33}
+.pin.wc{background:#1f5fa8;color:#fff}.pin.wc::after{border-top-color:#1f5fa8}
+.pin.car{background:#2f2b33;color:#fff}.pin.car::after{border-top-color:#2f2b33}
+.pin.tv{background:#17803d;color:#fff}.pin.tv::after{border-top-color:#17803d}
+.pin.on{background:#c31f3c;color:#fff;z-index:3}.pin.on::after{border-top-color:#c31f3c}
+.pin svg{width:20px;height:20px;fill:currentColor}
+.go{position:absolute;z-index:4;left:0;right:0;top:0;padding:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.go button,.zoom button{flex:none;height:44px;padding:0 14px;border-radius:8px;background:#121013;color:#fff;font-weight:600;box-shadow:0 1px 5px rgba(20,18,22,.5)}
+.zoom{position:absolute;z-index:4;right:10px;top:64px;display:grid;gap:8px}.zoom button{width:44px;padding:0;font-size:26px;line-height:1}
+.card{position:absolute;z-index:6;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:52%;overflow:auto;background:#fff;border-radius:14px 14px 0 0;padding:14px 16px 16px;box-shadow:0 -3px 14px rgba(20,18,22,.35);touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.card h2{padding:0 52px 0 0;font-size:26px;line-height:1.1}.card p{margin-top:6px}.card .x{position:absolute;right:6px;top:4px;width:48px;height:48px;font-size:30px;line-height:1;color:#5d565b}
+.card a:not(.btn){display:block;padding:10px 0;border-top:1px solid #e6e2da;color:#1f5fa8;font-weight:600;text-decoration:none}.card a span{display:block;color:#5d565b;font-weight:500}.card .btn{margin:12px 0 0;width:100%}.card ul{list-style:none;padding:0;margin-top:10px}
+.lines{background:#fff;border-radius:10px;overflow:hidden}.lines>*{display:block;padding:12px 14px;border-top:1px solid #e6e2da}.lines>:first-child{border-top:0}.lines b{font-weight:600}.lines span{display:block;color:#5d565b}.lines a{color:#1f5fa8;font-weight:600;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -73,6 +99,9 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 <main class="wrap" id="list"></main>
 </div>
 <main class="wrap" id="one" style="padding-left:0;padding-right:0" hidden></main>
+<main id="map" style="padding:0" hidden><div id="site" role="application" aria-label="Map of the whole training center. Drag to move, pinch to zoom."><div id="land"></div><div id="pins"></div><div class="go"><button data-go="wc">Bathrooms</button><button data-go="5">Lunch</button><button data-go="7">TV</button><button data-go="14">Education Building</button><button data-go="car">Parking</button></div><div class="zoom"><button data-z="1.6" aria-label="Zoom in">+</button><button data-z="0.625" aria-label="Zoom out">&minus;</button></div><div class="card" id="card" hidden></div></div></main>
+<main class="wrap" id="updates" hidden></main>
+<nav class="tabs" aria-label="Pages"><div><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Classes</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/></svg>Map</a><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5H4zM18.500 9a4 4 0 0 1 0 6"/></svg>Updates</a></div></nav>
 <script type="text/plain" id="schedule">
 4 | 08:00 | 17:00 | 3-1 + 3-2 | 1st and 10 Engine
 4 | 08:00 | 17:00 | 3-3 | Grip-It-N-Rip-It
@@ -80,7 +109,7 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 4 | 08:00 | 17:00 | 1-1 + 1-2 | The Grab Factory
 4 | 08:00 | 17:00 | 2-4 + 4 | Thermal Imaging: The Operational Environment (Live Fire)
 4 | 08:00 | 12:00 | 13 | Aerial Rigging for Truck Companies
-4 | 08:00 | 12:00 | 9 | The First 15: Engine Company Ops at Haz Mat Incidents
+4 | 08:00 | 12:00 | 4-tanker | The First 15: Engine Company Ops at Haz Mat Incidents
 4 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents
 4 | 13:00 | 17:00 | 1-R + 2-R | Artificial High Directionals
 4 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue
@@ -91,28 +120,39 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 5 | 08:00 | 17:00 | 2-4 + 4 | Thermal Imaging: The Operational Environment (Live Fire)
 5 | 08:00 | 17:00 | 14 | NFPA 1850 PPE Training: Supporting Compliant PPE Programs
 5 | 08:00 | 12:00 | 13 | Aerial Rigging for Truck Companies
-5 | 08:00 | 12:00 | 9 | The First 15: Engine Company Ops at Haz Mat Incidents
+5 | 08:00 | 12:00 | 4-tanker | The First 15: Engine Company Ops at Haz Mat Incidents
 5 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents
 5 | 13:00 | 17:00 | 1-R + 2-R | Artificial High Directionals
 5 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue
 </script>
+<script type="text/plain" id="updates-file">
+# Conference updates. Lunch times, announcements and review links. Both pages read this file.
+# lunch | 4 or 5 or all | 11:30 | 12:15 | class name
+# news | 4 to 8 or all | what to announce
+# review | class name or all | https://forms.gle/...
+# toilet | name | left top (on the 1448 by 636 map)
+</script>
 <script>
 {
-const ART=k=>`art/${k.replace("+","_")}.webp`, SAMPLE=false, META={"view":{"x":0,"y":-20,"w":3460,"pxw":1448,"pxh":636},"over":{"1":[224,153.33333333333334,100,224],"2":[429.3333333333333,154.66666666666666,100,208.66666666666666],"3":[615.3333333333334,190,128.66666666666666,183.33333333333334],"4":[752,162.66666666666666,303.3333333333333,257.3333333333333],"5":[1076,175.33333333333334,178,316.6666666666667],"6":[1286,181.33333333333334,146.66666666666666,174],"7":[40.666666666666664,162.66666666666666,134.66666666666666,250],"8":[147.33333333333334,456,134,128.66666666666666],"9":[343.3333333333333,458,127.33333333333333,86.66666666666667],"10":[464.6666666666667,450.6666666666667,169.33333333333334,95.33333333333333],"11":[638,442,166.66666666666666,167.33333333333334],"12":[857.3333333333334,477.3333333333333,180,158.66666666666666],"1-1":[230.66666666666666,230,86.66666666666667,147.33333333333334],"1-2":[224,214.66666666666666,92.66666666666667,148],"1-3":[224,200,92.66666666666667,147.33333333333334],"1-4":[231.33333333333334,184.66666666666666,92.66666666666667,148],"1-5":[231.33333333333334,170,92.66666666666667,147.33333333333334],"1-R":[230,153.33333333333334,88,134.66666666666666],"2-1":[436,215.33333333333334,86.66666666666667,148],"2-2":[436.6666666666667,200.66666666666666,92.66666666666667,147.33333333333334],"2-3":[436.6666666666667,185.33333333333334,92.66666666666667,147.33333333333334],"2-4":[429.3333333333333,170.66666666666666,92.66666666666667,147.33333333333334],"2-5":[429.3333333333333,165.33333333333334,92.66666666666667,137.33333333333334],"2-R":[435.3333333333333,154.66666666666666,88,133.33333333333334],"3-1":[615.3333333333334,218.66666666666666,126.66666666666667,154.66666666666666],"3-2":[615.3333333333334,204.66666666666666,128.66666666666666,162],"3-3":[615.3333333333334,190,128,164],"3-R":[616.6666666666666,200,118,130],"1-1+2":[224,214.66666666666666,93.33333333333333,162.66666666666666],"2-1+2":[436,200.66666666666666,93.33333333333333,162.66666666666666],"3-1+2":[615.3333333333334,204.66666666666666,128.66666666666666,168.66666666666666]},"tags":{"1":[[163.1,401.2],[163.1,347.2],[163.1,293.3],[163.1,239.3],[163.1,185.3]],"2":[[147.4,408.5],[147.4,354.6],[147.4,300.6],[147.4,246.6],[147.4,192.6]],"3":[[140.4,320.8],[140.4,276],[140.4,231.2]]}}, V=META.view;
+const ART=k=>`art/${k.replace("+","_")}.webp`, SAMPLE=false, META={"view":{"x":0,"y":-20,"w":3460,"pxw":1448,"pxh":636},"over":{"1":[224,153.33333333333334,100,224],"2":[429.3333333333333,154.66666666666666,100,208.66666666666666],"3":[615.3333333333334,190,128.66666666666666,183.33333333333334],"4":[752,162.66666666666666,303.3333333333333,257.3333333333333],"5":[1076,175.33333333333334,178,316.6666666666667],"6":[1286,181.33333333333334,146.66666666666666,174],"7":[40.666666666666664,162.66666666666666,134.66666666666666,250],"8":[147.33333333333334,456,134,128.66666666666666],"9":[343.3333333333333,458,127.33333333333333,86.66666666666667],"10":[464.6666666666667,450.6666666666667,169.33333333333334,95.33333333333333],"11":[638,442,166.66666666666666,167.33333333333334],"12":[857.3333333333334,477.3333333333333,180,158.66666666666666],"13":[307.3333333333333,204.66666666666666,116,218.66666666666666],"1-1":[230.66666666666666,230,86.66666666666667,147.33333333333334],"1-2":[224,214.66666666666666,92.66666666666667,148],"1-3":[224,200,92.66666666666667,147.33333333333334],"1-4":[231.33333333333334,184.66666666666666,92.66666666666667,148],"1-5":[231.33333333333334,170,92.66666666666667,147.33333333333334],"1-R":[230,153.33333333333334,88,134.66666666666666],"2-1":[436,215.33333333333334,86.66666666666667,148],"2-2":[436.6666666666667,200.66666666666666,92.66666666666667,147.33333333333334],"2-3":[436.6666666666667,185.33333333333334,92.66666666666667,147.33333333333334],"2-4":[429.3333333333333,170.66666666666666,92.66666666666667,147.33333333333334],"2-5":[429.3333333333333,165.33333333333334,92.66666666666667,137.33333333333334],"2-R":[435.3333333333333,154.66666666666666,88,133.33333333333334],"3-1":[615.3333333333334,218.66666666666666,126.66666666666667,154.66666666666666],"3-2":[615.3333333333334,204.66666666666666,128.66666666666666,162],"3-3":[615.3333333333334,190,128,164],"3-R":[616.6666666666666,200,118,130],"1-1+2":[224,214.66666666666666,93.33333333333333,162.66666666666666],"2-1+2":[436,200.66666666666666,93.33333333333333,162.66666666666666],"3-1+2":[615.3333333333334,204.66666666666666,128.66666666666666,168.66666666666666],"4-burn":[765.3333333333334,218,50.666666666666664,155.33333333333334],"4-flashover":[824.6666666666666,188.66666666666666,87.33333333333333,68.66666666666667],"4-fuel":[878,236,84,125.33333333333333],"4-propane":[996.6666666666666,211.33333333333334,57.333333333333336,99.33333333333333],"4-tanker":[922,310.6666666666667,97.33333333333333,94.66666666666667],"4-vessel":[825.3333333333334,334,54,48],"4-vehicle":[865.3333333333334,351.3333333333333,65.33333333333333,52]},"tags":{"1":[[163.1,401.2],[163.1,347.2],[163.1,293.3],[163.1,239.3],[163.1,185.3]],"2":[[147.4,408.5],[147.4,354.6],[147.4,300.6],[147.4,246.6],[147.4,192.6]],"3":[[140.4,320.8],[140.4,276],[140.4,231.2]]}}, V=META.view;
 // Used by both the TV page and the phone page, so places, walks and class times always match.
 // Place names, where each label sits on the map, and the walk to it from the TV. The last number is extra feet the shortened back lot hides.
-const P={1:['Tower 1',290,142,'H256V410'],2:['Tower 2',480,142,'H480V410'],3:['Burn Building',676,394,'H676V416'],4:['Prop Field',868,164,'H868V390'],5:['CPAT Building',1122,500,'H1094'],6:['Extrication Field',1322,118,'H1045V168H1290V206',118],7:['Large Pavilion',110,158,''],8:['Spec Ops Pavilion',214,604,'H211V482'],9:['Hazmat Pad',392,560,'H400V482'],10:['Rubble Pile',565,560,'H552V482'],11:['Collapse Prop',724,616,'H706V482'],12:['Trench',947,616,'H928V478L946 498V512'],14:['Education Building',158,492,'H2',630]};
+const P={1:['Tower 1',290,142,'H256V410'],2:['Tower 2',480,142,'H480V410'],3:['Burn Building',676,394,'H676V416'],4:['Prop Field',868,164,'H868V390'],13:['Ladder Truck',366,412,'H366'],5:['CPAT Building',1112,508,'H1094'],6:['Extrication Field',1322,118,'H1045V168H1290V206',118],7:['Large Pavilion',110,158,''],8:['Spec Ops Pavilion',214,604,'H211V482'],9:['Hazmat Pad',392,560,'H400V482'],10:['Rubble Pile',565,560,'H552V482'],11:['Collapse Prop',724,612,'H706V482'],12:['Trench',1052,566,'H928V478L946 498V512'],14:['Education Building',158,492,'H2',630]};
 // The Education Building is west of the map, so its walk runs off the left edge. Its classroom goes after the dash in schedule.txt, like 14-Classroom 3.
 const AWAY=k=>+k===14;META.over[14]=[0,424,3,32];const keyOf=a=>a.p+(a.f&&!AWAY(a.p)?'-'+a.f:'');
 // The TV hangs in the middle of the Large Pavilion. Every walk goes out to the road (y 440), then left or right.
+// The exact spot on the map each name points to.
+const AT={1:[280,178],2:[480,178],3:[676,352],4:[868,193],5:[1130,472],6:[1322,196],7:[110,184],8:[214,566],9:[404,526],10:[556,514],11:[724,588],12:[984,566],13:[366,388]};
 const HERE=[108,292], HIGH={1:5,2:5,3:3};
 // Red boxes from areas.txt become places too. Their walk follows the road, then turns to the box.
-for(const [n,name,x,y,w,h] of [[13,"Aerial Rigging",236,372,222,98]]){const cx=x+w/2,at=x<=108&&x+w>=108&&y<=292&&y+h>=292;/* keep the label clear of the walk to Tower 1 */const lx=y>330&&y<410&&cx>160&&cx<366?366:cx;P[n]=[name,lx,y+22,at?'':y<=440&&y+h>=440?x<=108&&x+w>=108?'':`H${x>108?x:x+w}`:cx>1060&&y<400?`H1045V168H${cx}V${y>168?y:y+h}`:`H${cx}V${y>440?y:y+h}`,0,[x,y,w,h]];META.over[n]=[x,y,w,h]}
+for(const [n,name,x,y,w,h] of []){const cx=x+w/2,at=x<=108&&x+w>=108&&y<=292&&y+h>=292;/* keep the label clear of the walk to Tower 1 */const lx=y>330&&y<410&&cx>160&&cx<366?366:cx;P[n]=[name,lx,y+22,at?'':y<=440&&y+h>=440?x<=108&&x+w>=108?'':`H${x>108?x:x+w}`:cx>1060&&y<400?`H1045V168H${cx}V${y>168?y:y+h}`:`H${cx}V${y>440?y:y+h}`,0,[x,y,w,h]];META.over[n]=[x,y,w,h]}
 const box=p=>P[p]?.[5];
-// Names of the props on the Prop Field: [name, spot on the map, label on the close-up, end of its line].
-const PROPS=[['Flashover simulator',868,205,200,92,220,192],['Fuel spill fire',920,282,378,140,268,250],['Propane tanks',1010,310,372,452,366,318],['Pressure vessel',850,341,88,398,126,300],['Vehicle fire',916,402,184,446,160,334],['Tanker',988,396,290,482,262,350],['Burn trailer',838,313,76,128,100,178]];
-const propTags=()=>`<svg viewBox="0 0 456 560" aria-hidden="true">${PROPS.map(([n,,,x,y,a,b])=>`<path d="M${x} ${y<b?y+8:y-22}L${a} ${b}" stroke="#fff" stroke-width="2"/><circle cx="${a}" cy="${b}" r="4" fill="#fff"/><text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">${n}</text>`).join('')}</svg>`;
-// The close-up of a red box is a crop of the map around it.
+// The props on the Prop Field. Use them in schedule.txt like 4-tanker: [key, name, spot on the map, walk from the road, label on the close-up, end of its line].
+const PROPS=[['flashover','Flashover simulator',868,205,'H868V246',200,92,220,192],['fuel','Fuel spill fire',920,282,'H932V330',378,140,268,250],['propane','Propane tanks',1010,310,'H1030V325',372,452,366,318],['vessel','Pressure vessel',850,341,'H852V370',88,398,126,300],['vehicle','Vehicle fire',916,402,'H880V392',184,446,160,334],['tanker','Tanker',1003,396,'H960V392',290,482,262,350],['burn','Burn trailer',838,313,'H790V362',76,128,100,178]];
+const prop=a=>+a.p===4&&a.f?PROPS.find(p=>p[0]===a.f):undefined;
+// One prop has its own walk, so walks are looked up by 4-tanker instead of 4.
+const walkOf=a=>prop(a)?a.p+'-'+a.f:a.p;
+const propTags=f=>`<svg viewBox="0 0 456 560" aria-hidden="true">${[...PROPS].sort((a,b)=>(a[0]===f)-(b[0]===f)).map(([k,n,,,,x,y,a,b])=>{const on=k===f,w=n.length*10.8+22;return `<g opacity="${f&&!on?.5:1}"><path d="M${x} ${y<b?y+8:y-22}L${a} ${b}" stroke="#fff" stroke-width="${on?3:2}"/><circle cx="${a}" cy="${b}" r="${on?6:4}" fill="#fff"/>${on?`<rect x="${Math.max(3,Math.min(453-w,x-w/2))}" y="${y-27}" width="${w}" height="37" rx="7" fill="#c31f3c"/>`:''}<text x="${x}" y="${y}" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">${n}</text></g>`}).join('')}</svg>`;
 const entrance=()=>`<svg viewBox="0 0 456 560" aria-hidden="true"><path d="M258 325V462" stroke="#fff" stroke-width="2"/><circle cx="258" cy="325" r="4" fill="#fff"/><text x="258" y="488" text-anchor="middle" font-size="25" font-weight="600" fill="#fff">Main entrance</text></svg>`;
 const boxPic=(p,src)=>{const [x,y,w,h]=box(p),W=Math.min(518,Math.max(270,w*1.35,h*1.35*.814)),H=W/.814,X=Math.max(0,Math.min(1448-W,x+w/2-W/2)),Y=Math.max(0,Math.min(636-H,y+h/2-H/2));return `<svg xmlns="http://www.w3.org/2000/svg" width="456" height="560" viewBox="0 0 456 560"><defs><clipPath id="c"><rect x="24" y="30" width="408" height="500" rx="10"/></clipPath></defs><g clip-path="url(#c)"><svg x="24" y="30" width="408" height="500" viewBox="${X} ${Y} ${W} ${H}" preserveAspectRatio="xMidYMid slice"><image href="${src}" width="1448" height="636"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d01c3c" fill-opacity=".7"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#c31f3c" stroke-width="3"/></svg></g></svg>`};
 const $=s=>document.querySelector(s), esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -123,8 +163,20 @@ const DAYS={4:'Monday',5:'Tuesday',6:'Wednesday',7:'Thursday',8:'Friday'};
 const ALL=$('#schedule').textContent.trim().split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r.length>4&&(r[3]==='?'||P[parseInt(r[3])])).map(r=>{let at=r[3]==='?'?[]:r[3].split(/[+>]/).map(x=>{const [p,f='']=x.trim().split('-');return{p:+p,f}});
  // Two floors of one building used together are shown as one stop.
  const [a,b]=at,two=b&&a.p===b.p&&!r[3].includes('>')&&a.f+'+'+b.f;if(two&&META.over[a.p+'-'+two])at=[{p:a.p,f:two}];return{d:+r[0],s:mins(r[1]),e:mins(r[2]),...(at[0]||{p:99,f:''}),at,then:r[3].includes('>'),c:r[4]}}).sort((a,b)=>a.d-b.d||a.s-b.s||a.p-b.p||(a.f<b.f?-1:1));
-const LUNCH='Lunch is around noon. Times vary by class.';
-const floor=c=>AWAY(c.p)?c.f||'Classroom to be announced':c.f==='R'?'Roof':c.f.includes('+')?'Floors '+c.f.replace('+',' and '):c.f?'Floor '+c.f:'';
+const LUNCH='Lunch is at the CPAT Building around noon. Times vary by class.';
+// Lunch times, announcements and review links from updates.txt.
+let UP;const readUpdates=t=>{const u={lunch:[],news:[],review:{},toilet:[]},day=x=>x==='all'?0:+x,low=x=>x.toLowerCase();
+ for(const l of t.split(/\r?\n/)){if(!l.trim()||l[0]==='#')continue;const [k,...r]=l.split('|').map(x=>x.trim());
+  if(k==='lunch'&&/^\d{1,2}:\d\d$/.test(r[1])&&/^\d{1,2}:\d\d$/.test(r[2])&&r[3])u.lunch.push({d:day(r[0]),s:mins(r[1]),e:mins(r[2]),c:low(r[3])});
+  if(k==='news'&&r[1])u.news.push({d:day(r[0]),t:r.slice(1).join(' | ')});
+  if(k==='review'&&/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(r[1]))u.review[low(r[0])]=r[1];
+  if(k==='toilet'&&r[1])u.toilet.push([r[0],...r[1].split(/\s+/).map(Number)])}
+ UP=u};
+readUpdates($('#updates-file').textContent);
+const lunchOf=c=>UP.lunch.find(l=>(!l.d||l.d===c.d)&&l.c===c.c.toLowerCase()), news=d=>UP.news.filter(n=>!n.d||n.d===d), reviewOf=c=>UP.review[c.c.toLowerCase()]||UP.review.all;
+// Picks up changes while the page is open. With no internet the built-in copy stays.
+const liveUpdates=(url,changed)=>{let last='';const get=async()=>{try{const r=await fetch(url+'?'+Math.floor(Date.now()/60000),{cache:'no-store'}),t=await r.text();if(r.ok&&t.startsWith('# Conference updates')&&t!==last){last=t;readUpdates(t);changed()}}catch{}};get();setInterval(get,120000)};
+const floor=c=>prop(c)?prop(c)[1]:AWAY(c.p)?c.f||'Classroom to be announced':c.f==='R'?'Roof':c.f.includes('+')?'Floors '+c.f.replace('+',' and '):c.f?'Floor '+c.f:'';
 const hasFloor=(a,f)=>a.f.split('+').includes(f);
 // One place, or two: 'Tower 1, Floor 3 and Prop Field', or 'then' when the class moves.
 const spot=a=>P[a.p][0]+(AWAY(a.p)&&!a.f?', room TBA':a.f?', '+floor(a):'');
@@ -132,12 +184,12 @@ const where=c=>{const [a,b]=c.at;return !a?'Place to be announced':b&&a.p===b.p&
 const nums=c=>`<span class="nums">${c.at.length?[...new Set(c.at.map(a=>a.p))].map(p=>`<span class="num">${p}</span>`).join(''):'<span class="num tba">?</span>'}</span>`;
 // What to say about the other place while showing place i.
 const other=(c,i)=>c.at.length<2?'':c.then?(i?'Second place. Starts at ':'Starts here, then ')+spot(c.at[1-i]):'Also at '+spot(c.at[1-i]);
-const path=k=>P[k][3]&&`M${HERE}V440${P[k][3]}`;
+const path=k=>{const [p,f]=String(k).split('-'),r=f?prop({p,f})[4]:P[p][3];return r&&`M${HERE}V440${r}`};
 // Walking time at an easy 260 feet a minute, measured along the route at the true scale of the aerial photos. 0 means it is right at the TV.
-const minutes=k=>{if(!path(k))return 0;const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',path(k));const ft=60+e.getTotalLength()*V.w/V.pxw/3.74+(P[k][4]||0);return Math.max(1,Math.round(ft/260))};
+const minutes=k=>{if(!path(k))return 0;const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',path(k));const ft=60+e.getTotalLength()*V.w/V.pxw/3.74+(P[parseInt(k)][4]||0);return Math.max(1,Math.round(ft/260))};
 
 // How to walk there from the TV, facing the road.
-const HOW={1:'Go to the road and turn left. It is the first tower on your left.',2:'Go to the road and turn left. It is the second tower on your left.',3:'Go to the road and turn left. It is on your left, after both towers.',4:'Go to the road and turn left. It is on your left, after the Burn Building.',5:'Go to the road, turn left and follow it to the end. It is the large building with solar panels.',13:'Go to the road. It is just to your left, between Tower 1 and the Hazmat Pad.',14:'Go to the road and turn right. Walk past the parking lot to the Education Building. The main entrance is under the red wall.',6:'Go to the road and turn left. Turn left again just before the CPAT Building, then go around behind it.',7:'You are there if you just scanned the TV. It is the large open pavilion with solar panels.',8:'Go straight across the road from the Large Pavilion.',9:'Go to the road and turn left. It is on your right, just after the Spec Ops Pavilion.',10:'Go to the road and turn left. It is on your right, after the Hazmat Pad.',11:'Go to the road and turn left. It is on your right, after the Rubble Pile.',12:'Go to the road and turn left. It is on your right, after the Collapse Prop.'};
+const HOW={1:'Go to the road and turn left. It is the first tower on your left.',2:'Go to the road and turn left. It is the second tower on your left.',3:'Go to the road and turn left. It is on your left, after both towers.',4:'Go to the road and turn left. It is on your left, after the Burn Building.',5:'Go to the road, turn left and follow it to the end. It is the large building with solar panels.',13:'Go to the road and turn left. Look for the ladder truck with its ladder up, just past Tower 1.',14:'Go to the road and turn right. Walk past the west parking lot to the Education Building. The main entrance is under the red wall.',6:'Go to the road and turn left. Turn left again just before the CPAT Building, then go around behind it.',7:'You are there if you just scanned the TV. It is the large open pavilion with solar panels.',8:'Go straight across the road from the Large Pavilion.',9:'Go to the road and turn left. It is on your right, just after the Spec Ops Pavilion.',10:'Go to the road and turn left. It is on your right, after the Hazmat Pad.',11:'Go to the road and turn left. It is on your right, after the Rubble Pile.',12:'Go to the road and turn left. It is on your right, after the Collapse Prop.'};
 ALL.forEach(c=>c.id=[c.d,c.s,c.at.map(a=>a.p+a.f).join('+'),c.c.toLowerCase().replace(/[^a-z0-9]+/g,'-')].join('_'));
 // Conference time is Florida time, whatever the phone is set to. ?day=5&t=600 previews a moment.
 const q=new URLSearchParams(location.search);
@@ -147,7 +199,7 @@ const OPEN=[...new Set(ALL.map(c=>c.d))];
 let day=OPEN.find(d=>d>=now().d)||OPEN[OPEN.length-1], mine=false, back=0;
 const starOn=(b,id)=>{const on=!saved.has(id);on?saved.add(id):saved.delete(id);try{localStorage.setItem('conference-classes',JSON.stringify([...saved]))}catch{}b.setAttribute('aria-pressed',on);const t=b.querySelector('span');if(t)t.textContent=on?'Saved':'Save'};
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.900 6.300.700-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.700z"/></svg>';
-const row=c=>`<div class="row"><a href="#${esc(c.id)}">${nums(c)}<span><b>${esc(c.c)}</b><span>${where(c)}</span></span></a><button class="star" data-id="${esc(c.id)}" aria-pressed="${saved.has(c.id)}" aria-label="Save ${esc(c.c)}">${STAR}</button></div>`;
+const row=c=>`<div class="row"><a href="#${esc(c.id)}">${nums(c)}<span><b>${esc(c.c)}</b><span>${where(c)}</span>${lunchOf(c)?`<span class="eat"><br>Lunch ${span(lunchOf(c))}</span>`:''}</span></a><button class="star" data-id="${esc(c.id)}" aria-pressed="${saved.has(c.id)}" aria-label="Save ${esc(c.c)}">${STAR}</button></div>`;
 function list(){
  const n=now(), words=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean), wide=mine||words.length;
  $('.days').innerHTML=OPEN.map(d=>`<button data-day="${d}" aria-pressed="${!wide&&+d===day}" aria-label="${DAYS[d]}, January ${d}">${DAYS[d].slice(0,3)}<b>${d}</b></button>`).join('');
@@ -157,11 +209,11 @@ function list(){
  const state=c=>c.d<n.d||c.d===n.d&&c.e<=n.m?2:c.d===n.d&&c.s<=n.m?1:0;
  // Classes that are over drop to the bottom.
  const groups=[...g.values()].sort((a,b)=>(state(a[0])===2)-(state(b[0])===2));
- $('#list').innerHTML=(SAMPLE?'<p class="sample">These are sample classes. The real schedule is coming.</p>':'')+(wide?'':`<p class="lunch">${LUNCH}</p>`)+(groups.map(l=>{const s=state(l[0]);return `<h2>${wide?DAYS[l[0].d]+', ':''}${span(l[0])}${s===1?'<i class="now">Now</i>':s===2?'<i>Ended</i>':''}</h2>${l.map(row).join('')}`}).join('')||`<p class="none">${mine&&!words.length?'Tap the star beside a class to keep it here.':mine?'None of your saved classes match.':words.length?'No classes match. Try a shorter word.':'No classes on '+DAYS[day]+'.'}</p>`);
+ $('#list').innerHTML=(SAMPLE?'<p class="sample">These are sample classes. The real schedule is coming.</p>':'')+(wide?'':news(n.d||day).slice(-2).map(x=>`<p class="news">${esc(x.t)}</p>`).join('')+`<p class="lunch">${LUNCH}</p>`)+(groups.map(l=>{const s=state(l[0]);return `<h2>${wide?DAYS[l[0].d]+', ':''}${span(l[0])}${s===1?'<i class="now">Now</i>':s===2?'<i>Ended</i>':''}</h2>${l.map(row).join('')}`}).join('')||`<p class="none">${mine&&!words.length?'Tap the star beside a class to keep it here.':mine?'None of your saved classes match.':words.length?'No classes match. Try a shorter word.':'No classes on '+DAYS[day]+'.'}</p>`);
 }
 /* The map zooms to the walk, and labels stay the same size on screen at any zoom. */
 function map(c){
- const key=keyOf(c), o=META.over[key], all=META.over[c.p], pts=[[60,250],[160,470],[all[0],all[1]],[all[0]+all[2],all[1]+all[3]]], r=path(c.p);
+ const key=keyOf(c), o=META.over[key], all=META.over[prop(c)?key:c.p], pts=[[60,250],[160,470],[all[0],all[1]],[all[0]+all[2],all[1]+all[3]]], r=path(walkOf(c));
  if(c.p===6)pts.push([1045,150]);
  let x0=Math.min(...pts.map(p=>p[0]))-40,x1=Math.max(...pts.map(p=>p[0]))+40,y0=Math.min(...pts.map(p=>p[1]))-40,y1=Math.max(...pts.map(p=>p[1]))+40;
  let w=Math.max(520,x1-x0),h=Math.min(V.pxh,Math.max(y1-y0,w/1.25));w=Math.min(V.pxw,w);
@@ -169,38 +221,97 @@ function map(c){
  const u=w/Math.min(560,document.documentElement.clientWidth), seg=[];
  if(r){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',r);const L=e.getTotalLength();for(let i=0;i<=80;i++){const p=e.getPointAtLength(L*i/80);seg.push([p.x,p.y])}}
  const used=[];
- const label=(text,[rx,ry,rw,rh],fill,num)=>{const lw=(text.length*8.2+(num?48:24))*u,lh=32*u,g=9*u,e=5*u,cx=rx+rw/2,cy=ry+rh/2,fx=x=>Math.max(x0+e,Math.min(x0+w-lw-e,x));
+ const label=(text,[rx,ry,rw,rh],fill)=>{const lw=(text.length*9.6+26)*u,lh=36*u,g=9*u,e=5*u,cx=rx+rw/2,cy=ry+rh/2,fx=x=>Math.max(x0+e,Math.min(x0+w-lw-e,x));
   const spots=[[fx(cx-lw/2),ry+rh+g],[fx(cx-lw/2),ry-lh-g],[rx+rw+g,cy-lh/2],[rx-lw-g,cy-lh/2],[fx(cx-lw/2),y0+h-lh-e],[fx(cx-lw/2),y0+e]];
   const hit=([x,y])=>(x<x0+e/2||x+lw>x0+w-e/2||y<y0+e/2||y+lh>y0+h-e/2?1000:0)+seg.filter(([a,b])=>a>x-e&&a<x+lw+e&&b>y-e&&b<y+lh+e).length+used.filter(([a,b,c,d])=>x<a+c&&x+lw>a&&y<b+d&&y+lh>b).length*500;
   const [,[x,y],i]=spots.map((s,i)=>[hit(s)*2+(i>3?3:i*.1),s,i]).sort((a,b)=>a[0]-b[0])[0];used.push([x,y,lw,lh]);
   // A small pointer from the label to its place.
   const a=Math.max(x+16*u,Math.min(x+lw-16*u,cx)),t=8*u,m=y+lh/2,tip=[[a-t,y+1,a+t,y+1,a,y-t],[a-t,y+lh-1,a+t,y+lh-1,a,y+lh+t],[x+1,m-t,x+1,m+t,x-t,m],[x+lw-1,m-t,x+lw-1,m+t,x+lw+t,m]][i];
-  return `${tip?`<polygon points="${tip}" fill="${fill}"/>`:''}<rect x="${x}" y="${y}" width="${lw}" height="${lh}" rx="${7*u}" fill="${fill}"/>${num?`<circle cx="${x+17*u}" cy="${y+16*u}" r="${12*u}" fill="#fff"/><text x="${x+17*u}" y="${y+21.5*u}" font-size="${16*u}" text-anchor="middle" fill="${fill}">${num}</text>`:''}<text x="${x+(num?34*u+(lw-42*u)/2:lw/2)}" y="${y+22*u}" font-size="${18*u}" text-anchor="middle" fill="#fff">${text}</text>`};
+  return `${tip?`<polygon points="${tip}" fill="${fill}"/>`:''}<rect x="${x}" y="${y}" width="${lw}" height="${lh}" rx="${7*u}" fill="${fill}"/><text x="${x+lw/2}" y="${y+25*u}" font-size="${21*u}" text-anchor="middle" fill="#fff">${text}</text>`};
  const img=(k,[x,y,a,b])=>`<image href="${ART(k)}" x="${x}" y="${y}" width="${a}" height="${b}"/>`;
  const line=r?`<path d="${r}" fill="none" stroke="#fff" stroke-width="${8*u}" stroke-linejoin="round" stroke-linecap="round"/><path class="dash" style="--o:${-15*u}px" d="${r}" fill="none" stroke="#1f5fa8" stroke-width="${4.5*u}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${7*u} ${8*u}"/><circle cx="${HERE[0]}" cy="${HERE[1]}" r="${8*u}" fill="#1f5fa8" stroke="#fff" stroke-width="${3*u}"/>${AWAY(c.p)?`<path d="M${2*u} 440l${17*u} ${-11*u}v${22*u}z" fill="#1f5fa8" stroke="#fff" stroke-width="${2.5*u}"/>`:''}`:'';
- const to=label(P[c.p][0],all,'#c31f3c',c.p), from=r?label('Start at the TV',[HERE[0]-9*u,HERE[1]-9*u,18*u,18*u],'#1f5fa8'):'';
+ const to=label(prop(c)?prop(c)[1]:P[c.p][0],all,'#c31f3c'), from=r?label('Start at the TV',[HERE[0]-9*u,HERE[1]-9*u,18*u,18*u],'#1f5fa8'):'';
  return `<svg class="map" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="Map from the TV at the Large Pavilion to ${P[c.p][0]}">${img('map',[0,0,V.pxw,V.pxh])}${box(c.p)?`<rect x="${o[0]}" y="${o[1]}" width="${o[2]}" height="${o[3]}" fill="#d01c3c" fill-opacity=".7" stroke="#a01028" stroke-width="${2*u}"/>`:AWAY(c.p)?'':img('on-'+key,o)}${line}${from}${to}</svg>`;
 }
 // One place: heading, map, directions and close-up.
 function place(c){
- const m=minutes(c.p), key=keyOf(c);
- const up=c.f.includes('+')?` The class uses ${floor(c).toLowerCase()}.`:c.f==='R'?' Then take the stairs up to the roof.':+c.f>1?` Then take the stairs up to floor ${c.f}.`:'';
+ const m=minutes(walkOf(c)), key=keyOf(c);
+ const up=prop(c)?` The class is at the ${prop(c)[1].toLowerCase()}, marked in red.`:c.f.includes('+')?` The class uses ${floor(c).toLowerCase()}.`:c.f==='R'?' Then take the stairs up to the roof.':+c.f>1?` Then take the stairs up to floor ${c.f}.`:'';
  const tags=HIGH[c.p]?`<svg viewBox="0 0 456 560" aria-hidden="true">${META.tags[c.p].map(([x,y],i)=>{const hot=!c.f||hasFloor(c,String(i+1));return `<path d="M74 ${y}H${x-6}" stroke="#77717b" stroke-width="2"/><circle cx="48" cy="${y}" r="24" fill="${hot?'#c31f3c':'#4a454d'}"/><text x="48" y="${y+11}" text-anchor="middle" font-size="31" fill="#fff">${i+1}</text>`}).join('')}</svg>`:'';
  return `<div class="place"><span class="num">${c.p}</span><span><b>${P[c.p][0]}</b><span>${floor(c)}</span></span><em>${m?m+' min walk':''}</em></div>
- ${map(c)}<div class="how"><b>From the TV at the Large Pavilion</b>${HOW[c.p]||'Follow the blue line to the red box.'}${up}</div>
- <div class="model"><div>${box(c.p)?boxPic(c.p,ART('map')):`<img src="${ART('close-'+key)}" width="456" height="560" alt="${P[c.p][0]}${c.f?' with '+floor(c).toLowerCase()+' in red':''}">`}${c.p===4?propTags():AWAY(c.p)?entrance():tags}</div></div>`;
+ ${map(c)}<div class="how"><b>From the TV at the Large Pavilion</b>${HOW[c.p]||'Follow the blue line to the red box.'}${up}</div><a class="btn" href="#map/${prop(c)?c.p+'-'+c.f:c.p}">See it on the full map</a><div style="height:16px"></div>
+ <div class="model"><div>${box(c.p)?boxPic(c.p,ART('map')):`<img src="${ART('close-'+key)}" width="456" height="560" alt="${P[c.p][0]}${c.f?' with '+floor(c).toLowerCase()+' in red':''}">`}${c.p===4?propTags(c.f):AWAY(c.p)?entrance():tags}</div></div>`;
 }
 function one(c){
  const on=saved.has(c.id);
  $('#one').innerHTML=`<div class="nav"><a href="#">&#8249;&nbsp; All classes</a><button class="star" data-id="${esc(c.id)}" aria-pressed="${on}">${STAR}<span>${on?'Saved':'Save'}</span></button></div>
- <div class="head"><h1 tabindex="-1">${esc(c.c)}</h1><p>${DAYS[c.d]}, January ${c.d}<br>${span(c)}</p>${c.s<720&&c.e>720?`<p>${LUNCH}</p>`:''}</div>
+ <div class="head"><h1 tabindex="-1">${esc(c.c)}</h1><p>${DAYS[c.d]}, January ${c.d}<br>${span(c)}</p>${lunchOf(c)?`<p class="eat">Lunch ${span(lunchOf(c))} at the CPAT Building</p>`:c.s<720&&c.e>720?`<p>${LUNCH}</p>`:''}</div>${reviewOf(c)?`<a class="btn red" style="margin:0 16px 18px" href="${esc(reviewOf(c))}" target="_blank" rel="noopener">Review this class</a>`:''}
  ${c.at.length?'':'<p class="soon">The place for this class will be posted here soon.</p>'}${c.at.map((a,i)=>(c.at.length>1?`<h2 class="part">${c.then?(i?'Then go to':'Start here'):(i?'Second place':'First place')}</h2>`:'')+place(a)).join('')}`;
+}
+/* ---------- the whole-property map ---------- one unit is one point of the 1448 by 636 map; the picture starts further north and west */
+const K=.4185,F={w:6640*K,h:3100*K,x:3180*K,y:1380*K}, plan=(x,y)=>[(4.97*x-1243.7)*K,(4.97*y-1837.2)*K], pt=(x,y)=>[x+F.x,y+F.y];
+const WC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="4" r="2.200"/><path d="M4 7.500h6v7H8.800V21H5.200v-6.500H4z"/><circle cx="17" cy="4" r="2.200"/><path d="M17 7.200l3.600 8.300h-2V21h-3.200v-5.500h-2z"/></svg>';
+// [key, name, spot, look, what the card says]. Earlier ones win when names would touch.
+const SPOTS=()=>[['tv','TV directory',pt(108,275),'tv','You start here. The TV is in the middle of the Large Pavilion.'],['wc5','Bathrooms',pt(1190,462),'wc','CPAT Building. Four bathrooms with their own outside doors, on the side facing the road.'],['wc14','Bathrooms',[640,522],'wc',"Education Building. Men's and women's, just off the lobby."],...UP.toilet.map((t,i)=>['wct'+i,t[0],pt(t[1],t[2]),'wc','Portable toilets.']),
+ ['14','Education Building',[690,470],''],...[3,1,2,5,4,13,7,11,8,9,10,12,6].map(k=>[String(k),P[k][0],pt(...({4:[925,262],5:[1155,330],7:[110,195],8:[214,490],9:[405,492],10:[560,494],11:[724,520],12:[955,560],13:[366,372],1:[272,185],2:[480,185],3:[676,250],6:[1330,265]}[k])),'']),
+ ['carw','West parking',plan(812,815),'car','Parking lot between the Education Building and the training grounds.'],['carn','North parking',plan(385,482),'car','Parking lot behind the Education Building.'],['gate','Main entrance',plan(509,862),'car','Entrance from Curry Ford Road.'],
+ ...PROPS.map(([k,n])=>['4-'+k,n,pt(...{flashover:[868,212],fuel:[920,262],propane:[1022,268],vessel:[852,353],vehicle:[898,372],tanker:[972,345],burn:[790,300]}[k]),'prop'])];
+const EDU=[[890,859],[795,859],[766,846],[757,825],[757,776],[671,776],[671,746],[659,701],[622,688],[611,678],[565,661]].map(p=>plan(...p).map(v=>v.toFixed(1)).join(' ')).join('L');
+const site=$('#site'), land=$('#land'), pins=$('#pins');
+let Z=0,X=0,Y=0,pick='',spots=[];
+const most=3,least=()=>Math.min(site.clientWidth/F.w,site.clientHeight/F.h);
+// Keep the map on screen, leaving room for the card. A side that is smaller than the screen stays centered.
+const keep=(v,room,size,extra=0)=>size<room?(room-size)/2:Math.min(0,Math.max(room-size-extra,v));
+function paint(){
+ Z=Math.min(most,Math.max(least(),Z));const below=$('#card').hidden?0:$('#card').offsetHeight;X=keep(X,site.clientWidth,F.w*Z);Y=keep(Y,site.clientHeight-below,F.h*Z);land.style.transform=`translate(${X}px,${Y}px) scale(${Z})`;
+ land.querySelectorAll('[data-w]').forEach(e=>e.setAttribute('stroke-width',e.dataset.w/Z));land.querySelectorAll('.dash').forEach(e=>{e.setAttribute('stroke-dasharray',`${7/Z} ${8/Z}`);e.style.setProperty('--o',-15/Z+'px')});
+ // Names stay the same size. When two would touch, the more important one shows.
+ const W=site.clientWidth,H=site.clientHeight,used=[];for(const i of [...spots.keys()].sort((a,b)=>(spots[b][0]===pick)-(spots[a][0]===pick)||a-b)){const s=spots[i],e=s.el,x=s[2][0]*Z+X,y=s[2][1]*Z+Y,w=s.w,h=s.h,l=Math.max(4,Math.min(W-w-4,x-w/2)),t=y-h-9,off=x<0||x>W||y<0||y>H+h||s[3]==='prop'&&Z<.75&&s[0]!==pick,hit=used.some(([a,b,c,d])=>l<a+c+4&&l+w+4>a&&t<b+d+4&&t+h+4>b);e.style.visibility=off||hit?'hidden':'visible';e.style.transform=`translate(${l}px,${t}px)`;e.style.setProperty('--p',Math.max(14,Math.min(w-14,x-l))+'px');if(!off&&!hit)used.push([l,t,w,h+8])}
+}
+function zoomAt(f,x,y){const z=Math.min(most,Math.max(least(),Z*f));X=x-(x-X)*z/Z;Y=y-(y-Y)*z/Z;Z=z;paint()}
+// Bring points into the open part of the map, above the card.
+function see(l,z){const W=site.clientWidth,H=site.clientHeight-($('#card').hidden?0:$('#card').offsetHeight),top=60,a=l.map(p=>p[0]),b=l.map(p=>p[1]),x0=Math.min(...a),x1=Math.max(...a),y0=Math.min(...b),y1=Math.max(...b);Z=Math.min(z||1.1,(W-120)/Math.max(1,x1-x0),(H-top-70)/Math.max(1,y1-y0));Z=Math.max(least(),Z);X=W/2-(x0+x1)/2*Z;Y=top+(H-top)/2+14-(y0+y1)/2*Z;paint()}
+const placeOf=k=>{const [p,f='']=k.split('-');return{p:+p,f}};
+function choose(k,walk){
+ const s=spots.find(s=>s[0]===k), c=$('#card');pick=s?k:'';spots.forEach(s=>s.el.classList.toggle('on',s[0]===pick));c.hidden=!s;$('#walk').innerHTML='';if(!s)return paint();
+ const real=P[parseInt(k)]&&/^\d/.test(k), a=placeOf(k), r=real&&path(k), m=real?minutes(k):0, here=real?ALL.filter(c=>c.d===day&&c.at.some(x=>x.p===a.p&&(!a.f||x.f===a.f))):[];
+ c.innerHTML=`<button class="x" aria-label="Close">&times;</button><h2 tabindex="-1">${s[3]==='wc'||s[3]===''||real||s[3]==='car'||s[3]==='tv'?esc(s[1]):''}</h2>${s[4]?`<p>${esc(s[4])}</p>`:''}${k==='5'?`<p>${LUNCH} Bathrooms are here too.</p>`:''}${real?`<p>${HOW[a.p]||''}${a.f&&prop(a)?` Look for the ${prop(a)[1].toLowerCase()}.`:''}</p>`:''}${r&&!walk?`<button class="btn" data-walk="${k}">Show the walk from the TV${m?', '+m+' min':''}</button>`:''}${here.length?`<ul>${here.map(c=>`<li><a href="#${esc(c.id)}">${esc(c.c)}<span>${DAYS[c.d]}, ${span(c)}${c.p===4||HIGH[c.p]?', '+where(c):''}</span></a></li>`).join('')}</ul>`:real&&k!=='5'?`<p>No classes here on ${DAYS[day]}.</p>`:''}`;c.scrollTop=0;
+ if(r&&walk){const d=a.p===14?`M${pt(...HERE).join(' ')}V${440+F.y}L${EDU}`:r;$('#walk').innerHTML=`<g ${a.p===14?'':`transform="translate(${F.x} ${F.y})"`}><path d="${d}" fill="none" stroke="#fff" data-w="9" stroke-linejoin="round" stroke-linecap="round"/><path class="dash" d="${d}" fill="none" stroke="#1f5fa8" data-w="5" stroke-linejoin="round" stroke-linecap="round"/></g>`;const e=$('#walk .dash'),L=e.getTotalLength(),o=a.p===14?[0,0]:[F.x,F.y];return see([s[2],...[0,.25,.5,.75,1].map(t=>{const p=e.getPointAtLength(L*t);return[p.x+o[0],p.y+o[1]]})])}
+ see([s[2]],a.f&&real?1.5:Math.max(Z,.8));
+}
+function mapPage(k){
+ if(!land.firstChild){land.innerHTML=`<img src="${ART('full')}" alt="" draggable="false" style="left:0;top:0;width:${F.w}px;height:${F.h}px"><img src="${ART('map')}" alt="" draggable="false" style="left:${F.x}px;top:${F.y}px;width:1448px;height:636px;clip-path:inset(118px 214px 52px 14px)"><svg width="${F.w}" height="${F.h}" viewBox="0 0 ${F.w} ${F.h}"><g id="walk"></g></svg>`}
+ pinUp();if(k)return choose(k);if(!Z){Z=.01;see([pt(60,130),pt(760,560)],.58)}else paint();
+}
+function pinUp(){spots=SPOTS();pins.innerHTML=spots.map(([k,n,,c])=>`<button class="pin ${c}" data-pin="${k}">${c==='wc'?WC:''}${esc(n)}</button>`).join('');spots.forEach((s,i)=>{s.el=pins.children[i];s.w=s.el.offsetWidth;s.h=s.el.offsetHeight;s.el.classList.toggle('on',s[0]===pick)})}
+{const at=new Map();let moved=0;
+ site.addEventListener('pointerdown',e=>{if(e.target.closest('.card,.go,.zoom'))return;at.set(e.pointerId,[e.clientX,e.clientY]);if(at.size===1)moved=0});
+ addEventListener('pointermove',e=>{const o=at.get(e.pointerId);if(!o)return;const b=site.getBoundingClientRect(),n=[e.clientX,e.clientY];if(at.size===1){X+=n[0]-o[0];Y+=n[1]-o[1];paint()}else{const q=[...at].find(([i])=>i!==e.pointerId)[1],d=p=>Math.hypot(p[0]-q[0],p[1]-q[1]);X+=(n[0]-o[0])/2;Y+=(n[1]-o[1])/2;zoomAt(d(n)/Math.max(1,d(o)),(n[0]+q[0])/2-b.left,(n[1]+q[1])/2-b.top)}moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);at.set(e.pointerId,n)});
+ for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>at.delete(e.pointerId));
+ site.addEventListener('wheel',e=>{if(e.target.closest('.card,.go'))return;e.preventDefault();const b=site.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0016),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+ site.addEventListener('dblclick',e=>{if(e.target.closest('.card,.go,.zoom,.pin'))return;const b=site.getBoundingClientRect();zoomAt(1.8,e.clientX-b.left,e.clientY-b.top)});
+ site.addEventListener('click',e=>{const p=e.target.closest('.pin'),b=e.target.closest('button');
+  if(p){if(moved<10){choose(p.dataset.pin);$('#card h2')?.focus({preventScroll:true})}return}
+  if(b?.dataset.z)return zoomAt(+b.dataset.z,site.clientWidth/2,site.clientHeight/2);
+  if(b?.dataset.walk){choose(b.dataset.walk,true);return $('#card h2')?.focus({preventScroll:true})}
+  if(b?.dataset.go){const g=b.dataset.go;if(P[g])return choose(g==='7'?'tv':g);const l=spots.filter(s=>s[3]===g&&s[0]!=='gate');choose('');return see(l.map(s=>s[2]))}
+  if(b?.classList.contains('x')||!e.target.closest('.card,.go,.zoom')&&moved<10)choose('')});
+ new ResizeObserver(()=>{if(!$('#map').hidden&&Z)paint()}).observe(site)}
+/* ---------- updates ---------- */
+function updates(){
+ const names=[...new Map(ALL.map(c=>[c.c,c])).values()], rev=names.filter(c=>UP.review[c.c.toLowerCase()]), eat=UP.lunch.length?ALL.filter(lunchOf):[];
+ $('#updates').innerHTML=`<h2>Announcements</h2>${UP.news.length?`<div class="lines">${[...UP.news].reverse().map(n=>`<div><b>${esc(n.t)}</b>${n.d?`<span>${DAYS[n.d]}, January ${n.d}</span>`:''}</div>`).join('')}</div>`:'<p class="lunch" style="margin:0">Nothing new right now.</p>'}
+ <h2>Lunch</h2><p class="lunch" style="margin:0 0 8px">${LUNCH}</p>${eat.length?OPEN.map(d=>[d,eat.filter(c=>c.d===d)]).filter(x=>x[1].length).map(([d,l])=>`<div class="lines" style="margin-bottom:8px"><div><b>${DAYS[d]}</b></div>${l.sort((a,b)=>lunchOf(a).s-lunchOf(b).s).map(c=>`<div>${span(lunchOf(c))}<span>${esc(c.c)}</span></div>`).join('')}</div>`).join(''):''}<a class="btn" style="margin:8px 0 0" href="#map/5">Show the CPAT Building</a>
+ <h2>Class reviews</h2>${rev.length||UP.review.all?`<div class="lines">${UP.review.all?`<a href="${esc(UP.review.all)}" target="_blank" rel="noopener">Review a class</a>`:''}${rev.map(c=>`<a href="${esc(UP.review[c.c.toLowerCase()])}" target="_blank" rel="noopener">${esc(c.c)}</a>`).join('')}</div>`:'<p class="lunch" style="margin:0">Review forms will be posted here.</p>'}`;
 }
 function show(){
  let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}
  const c=ALL.find(c=>c.id===id), was=$('#one').hidden;
  if(c&&was)back=scrollY;
- $('#one').hidden=!c;$('#all').hidden=!!c;
+ const tab=/^map(\/|$)/.test(id)?'map':id==='updates'?'updates':'all';
+ $('#one').hidden=!c;$('#all').hidden=!!c||tab!=='all';$('#map').hidden=tab!=='map';$('#updates').hidden=tab!=='updates';
+ document.querySelectorAll('.tabs a').forEach((a,i)=>i===['all','map','updates'].indexOf(tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.style.overflow=tab==='map'?'hidden':'';
+ if(tab==='map'){scrollTo(0,0);return mapPage(id.slice(4))}if(tab==='updates'){updates();return scrollTo(0,0)}
  if(c){one(c);scrollTo(0,0);$('#one h1').focus({preventScroll:true})}else{list();if(!was)scrollTo(0,back)}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -211,6 +322,8 @@ $('#one').addEventListener('click',e=>{if(e.target.closest('.nav a')){e.preventD
 $('#q').addEventListener('input',()=>{list();scrollTo(0,0)});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;const c=ALL.find(c=>'#'+encodeURIComponent(c.id)===location.hash||'#'+c.id===location.hash);if(c)document.querySelectorAll('#one .map').forEach((m,i)=>m.outerHTML=map(c.at[i]))}});
+document.querySelector('.tabs a').addEventListener('click',e=>{e.preventDefault();if(location.hash)history.pushState(null,'',location.pathname+location.search);back=0;show()});
+if(location.protocol.startsWith('http'))liveUpdates('updates.txt',()=>{if(!$('#updates').hidden)updates();else if(!$('#all').hidden)list();else if(!$('#map').hidden)pinUp(),paint()});
 setInterval(()=>{if(!$('#all').hidden&&!document.activeElement?.closest('.row'))list()},60000);
 show();
 }
