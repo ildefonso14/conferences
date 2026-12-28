@@ -3,3 +3,4 @@
 # news | 4 to 8 or all | what to announce
 # review | class name or all | https://forms.gle/...
 # toilet | name | left top (on the 1448 by 636 map)
+review | all | https://forms.gle/neqscMV3uFoMaKo29
