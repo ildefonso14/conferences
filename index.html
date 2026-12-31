@@ -133,10 +133,10 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 4 | 08:00 | 17:00 | 1-1 + 1-2 | The Grab Factory | Tyler Whitfield, Clearwater Fire & Rescue
 4 | 08:00 | 17:00 | 2-4 + 4 | Thermal Imaging: The Operational Environment (Live Fire) | Christopher Corso, Fire Dynamics Training Programs
 4 | 08:00 | 12:00 | 13 | Aerial Rigging for Truck Companies | Ryan Allen, Elevated Safety
-4 | 08:00 | 12:00 | 4-tanker | The First 15: Engine Company Ops at Haz Mat Incidents | Orange County Fire Rescue
-4 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents | Orange County Fire Rescue
+4 | 08:00 | 12:00 | 4-tanker | The First 15: Engine Company Ops at Haz Mat Incidents | Lt. Jason Draper and Engineer Dan Barnard, Orange County Fire Rescue
+4 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents | Firefighter Hammack, Orange County Fire Rescue
 4 | 13:00 | 17:00 | 1-R + 2-R | Artificial High Directionals | Ryan Allen, Elevated Safety
-4 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue | Orange County Fire Rescue
+4 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue | Lt. Dominic Lubosch, Orange County Fire Rescue
 5 | 08:00 | 17:00 | 3-1 + 3-2 | 1st and 10 Engine | Steve Negedly, Orlando Fire Department
 5 | 08:00 | 17:00 | 3-3 | Grip-It-N-Rip-It | Randy Dozier, Panama City Beach Fire Rescue
 5 | 08:00 | 17:00 | 2-1 + 2-2 | Inside/Out | Jimmy Berry, Orange County Fire Rescue Department
@@ -144,10 +144,10 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 5 | 08:00 | 17:00 | 2-4 + 4 | Thermal Imaging: The Operational Environment (Live Fire) | Christopher Corso, Fire Dynamics Training Programs
 5 | 08:00 | 17:00 | 14 | NFPA 1850 PPE Training: Supporting Compliant PPE Programs | Tonya Herbert, Orlando LION TotalCare
 5 | 08:00 | 12:00 | 13 | Aerial Rigging for Truck Companies | Ryan Allen, Elevated Safety
-5 | 08:00 | 12:00 | 4-tanker | The First 15: Engine Company Ops at Haz Mat Incidents | Orange County Fire Rescue
-5 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents | Orange County Fire Rescue
+5 | 08:00 | 12:00 | 4-tanker | The First 15: Engine Company Ops at Haz Mat Incidents | Lt. Jason Draper and Engineer Dan Barnard, Orange County Fire Rescue
+5 | 08:00 | 12:00 | 10 | The First 15: Engine Company Ops at Vehicle Into Structures Incidents | Firefighter Hammack, Orange County Fire Rescue
 5 | 13:00 | 17:00 | 1-R + 2-R | Artificial High Directionals | Ryan Allen, Elevated Safety
-5 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue | Orange County Fire Rescue
+5 | 13:00 | 17:00 | 12 | The First 15: Engine Company Ops at Trench Rescue | Lt. Dominic Lubosch, Orange County Fire Rescue
 </script>
 <script type="text/plain" id="updates-file">
 # Conference updates. Lunch times, announcements and review links. Both pages read this file.
@@ -211,7 +211,7 @@ const span=c=>clock(c.s).replace(/ (AM|PM)$/,(m,x)=>x===clock(c.e).slice(-2)?'':
 const DAYS={4:'Monday',5:'Tuesday',6:'Wednesday',7:'Thursday',8:'Friday'};
 const ALL=$('#schedule').textContent.trim().split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(r=>r.length>4&&(r[3]==='?'||P[parseInt(r[3])])).map(r=>{let at=r[3]==='?'?[]:r[3].split(/[+>]/).map(x=>{const [p,f='']=x.trim().split('-');return{p:+p,f}});
  // Two floors of one building used together are shown as one stop.
- const [a,b]=at,two=b&&a.p===b.p&&!r[3].includes('>')&&a.f+'+'+b.f;if(two&&META.over[a.p+'-'+two])at=[{p:a.p,f:two}];return{d:+r[0],s:mins(r[1]),e:mins(r[2]),...(at[0]||{p:99,f:''}),at,then:r[3].includes('>'),c:r[4],by:r[5]||''}}).sort((a,b)=>a.d-b.d||a.s-b.s||a.p-b.p||(a.f<b.f?-1:1));
+ const [a,b]=at,two=b&&a.p===b.p&&!r[3].includes('>')&&a.f+'+'+b.f;if(two&&META.over[a.p+'-'+two])at=[{p:a.p,f:two}];return{d:+r[0],s:mins(r[1]),e:mins(r[2]),...(at[0]||{p:99,f:''}),at,then:r[3].includes('>'),c:r[4],by:(r[5]||'').replace(/Orange County Fire Rescue( Department)?/,'OCFRD')}}).sort((a,b)=>a.d-b.d||a.s-b.s||a.p-b.p||(a.f<b.f?-1:1));
 const LUNCH='Lunch is at the CPAT Building around noon. Times vary by class.';
 // Lunch times, announcements and review links from updates.txt.
 let UP;const readUpdates=t=>{const u={lunch:[],news:[],review:{},toilet:[],events:[],follow:''},day=x=>x==='all'?0:+x,low=x=>x.toLowerCase();
@@ -227,10 +227,10 @@ readUpdates($('#updates-file').textContent);
 const justOne=l=>l.some(n=>n.only)?l.filter(n=>n.only):l, lunchOf=c=>UP.lunch.find(l=>(!l.d||l.d===c.d)&&l.c===c.c.toLowerCase()), news=(d,m=0)=>UP.news.filter(n=>(!n.d||n.d===d)&&d*1440+m<n.to), reviewOf=c=>UP.review[c.c.toLowerCase()]||UP.review.all;
 // Picks up changes while the page is open. With no internet the built-in copy stays.
 const liveUpdates=(url,changed)=>{let last='';const get=async()=>{try{const r=await fetch(url+'?'+Math.floor(Date.now()/60000),{cache:'no-store'}),t=await r.text();if(r.ok&&t.startsWith('# Conference updates')&&t!==last){last=t;readUpdates(t);changed()}}catch{}};get();setInterval(get,120000)};
-const floor=c=>prop(c)?prop(c)[1]:AWAY(c.p)?c.f||'Classroom to be announced':c.f==='R'?'Roof':c.f.includes('+')?'Floors '+c.f.replace('+',' and '):c.f?'Floor '+c.f:'';
+const floor=c=>prop(c)?prop(c)[1]:AWAY(c.p)?c.f||'See the directory inside':c.f==='R'?'Roof':c.f.includes('+')?'Floors '+c.f.replace('+',' and '):c.f?'Floor '+c.f:'';
 const hasFloor=(a,f)=>a.f.split('+').includes(f);
 // One place, or two: 'Tower 1, Floor 3 and Prop Field', or 'then' when the class moves.
-const spot=a=>P[a.p][0]+(AWAY(a.p)&&!a.f?', room TBA':a.f?', '+floor(a):'');
+const spot=a=>P[a.p][0]+(a.f?', '+floor(a):'');
 const where=c=>{const [a,b]=c.at;return !a?'Place to be announced':b&&a.p===b.p&&+a.f&&+b.f?`${P[a.p][0]}, ${c.then?'Floor':'Floors'} ${a.f}${c.then?', then ':' and '}${b.f}`:c.at.map(spot).join(c.then?', then ':' and ')};
 const nums=c=>`<span class="nums">${c.at.length?[...new Set(c.at.map(a=>a.p))].map(p=>`<span class="num">${p}</span>`).join(''):'<span class="num tba">?</span>'}</span>`;
 // What to say about the other place while showing place i.
@@ -255,7 +255,7 @@ function list(){
  const n=now(), words=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean), wide=mine||words.length;
  $('.days').innerHTML=OPEN.map(d=>`<button data-day="${d}" aria-pressed="${!wide&&+d===day}" aria-label="${DAYS[d]}, January ${d}">${DAYS[d].slice(0,3)}<b>${d}</b></button>`).join('');
  $('#mine').setAttribute('aria-pressed',mine);
- const hits=ALL.filter(c=>(wide||c.d===day)&&(!mine||saved.has(c.id))&&words.every(w=>(c.c+' '+c.by+' '+where(c)+' '+DAYS[c.d]).toLowerCase().includes(w)));
+ const hits=ALL.filter(c=>(wide||c.d===day)&&(!mine||saved.has(c.id))&&words.every(w=>(c.c+' '+c.by+(c.by.includes('OCFRD')?' orange county fire rescue ':' ')+where(c)+' '+DAYS[c.d]).toLowerCase().includes(w)));
  const g=new Map();for(const c of hits){const k=[c.d,c.s,c.e].join();g.has(k)||g.set(k,[]);g.get(k).push(c)}
  const state=c=>c.d<n.d||c.d===n.d&&c.e<=n.m?2:c.d===n.d&&c.s<=n.m?1:0;
  // Classes that are over drop to the bottom.
