@@ -1,9 +1,9 @@
 # Conference updates. Lunch times, announcements and review links. Both pages read this file.
 # lunch | 4 or 5 or all | 11:30 | 12:15 | class name
-# news | 4 to 8 or all | what to announce (to 6 08:00 shows it until Wednesday the 6th at 8 AM)
+# news | 4 to 8 or all | what to announce (to 5 shows it through Tuesday the 5th, to 6 08:00 until Wednesday at 8 AM, only to 5 makes it the only banner through Tuesday)
 # review | class name or all | https://forms.gle/...
 # toilet | name | left top (on the 1448 by 636 map)
-news | to 6 08:00 | Join us Tuesday evening at The Pub at Pointe Orlando for our annual Ice Breaker! January 5, 6 PM to 8 PM. 9101 International Dr #1003, Orlando, FL 32819
+news | only to 5 | Join us Tuesday evening at The Pub at Pointe Orlando for our annual Ice Breaker! January 5, 6 PM to 8 PM. 9101 International Dr #1003, Orlando, FL 32819
 # follow | link to a Facebook or Instagram page, shown on the home page
 follow | https://www.facebook.com/FlFireChiefsAssociation
 review | all | https://docs.google.com/forms/d/e/1FAIpQLSc48o2D527YePPGUsoPJi02gQEcAXCVkpoFd2L8JZBLzuIQVg/viewform
