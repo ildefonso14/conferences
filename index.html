@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Find your class</title>
-<meta name="description" content="Class times, places and walking directions for the Florida Fire and EMS Conference training grounds.">
+<title>Florida Fire &amp; EMS Conference guide</title>
+<meta name="description" content="Classes, map, events, announcements and reviews for the Florida Fire and EMS Conference hands-on training.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#121013">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@ button{cursor:pointer;border:0;background:none}
 .top{background:#121013;color:#fff;border-bottom:3px solid #c31f3c}
 .wrap{max-width:560px;margin:0 auto}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
-.top img{display:block;height:50px}.top .patch{height:48px}
+.top a{display:block;border-radius:6px}.top img{display:block;height:50px}.top .patch{height:48px}body.sub .top .wrap{padding:7px 16px}body.sub .top img{height:42px}[hidden]{display:none!important}
 .tools{position:sticky;top:0;z-index:2;background:#f4f2ed;box-shadow:0 1px 0 #d9d5cd}
 .tools .wrap{padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
@@ -37,30 +37,43 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 .row b{display:block;font-size:20px;line-height:1.15;font-weight:600}.row a>span:last-child span{color:#5d565b}
 .num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#262328;color:#fff;font-size:19px;font-weight:700}
 .nums{flex:none;display:flex}.nums .num+.num{margin-left:-6px;box-shadow:0 0 0 2px #fff}.nums:has(.num+.num) .num{width:30px;height:30px;font-size:17px}
-.part{padding:22px 16px 10px;font-size:22px;font-weight:700}
 .star{flex:none;width:52px;min-height:52px;display:grid;place-items:center}
 .star svg{width:26px;height:26px;fill:none;stroke:#6a6268;stroke-width:1.8;stroke-linejoin:round}.star[aria-pressed=true] svg{fill:#c31f3c;stroke:#c31f3c}
 .lunch{margin:14px 0 0;padding:10px 14px;background:#e6e2da;border-radius:8px;font-weight:600}
 .none{padding:36px 8px;text-align:center;color:#5d565b}
 .sample{padding:14px 4px 0;color:#5d565b}
-#one{padding-bottom:48px}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 0}
+#one{padding-bottom:60px}
+.nav{display:flex;align-items:center;padding:2px 4px 0}.nav h1{margin:0 auto 0 0;font-size:22px;font-weight:700;outline:0}.nav a:first-child{margin-right:auto}.nav h1+*,.nav:has(h1) a:first-child{margin-right:4px}
 .nav a{display:flex;align-items:center;min-height:48px;padding:0 12px;color:#1f5fa8;font-weight:600;text-decoration:none}
-.nav .star{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600}
-.head{padding:4px 16px 18px}
-.head h1{font-size:34px;line-height:1.08;font-weight:700;text-wrap:balance}
-.head p{font-size:21px;margin-top:6px}
-.place{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#262328;color:#fff}
-.place .num{width:40px;height:40px;font-size:24px;background:#c31f3c}
-.place b{display:block;font-size:27px;line-height:1.1;font-weight:700}.place span span{font-size:20px;color:#f0b9c5}
-.place em{margin-left:auto;font-style:normal;font-weight:600;color:#8fc1f5;white-space:nowrap}
+.nav .star{width:auto;display:flex;align-items:center;gap:6px;padding:0 10px;font-weight:600}.nav .rev{min-height:38px;margin-right:4px;border-radius:19px;border:2px solid #c31f3c;color:#a81933}.nav .rev.on{background:#c31f3c;color:#fff}
+.head{padding:2px 16px 12px}
+.head h1{font-size:27px;line-height:1.08;font-weight:700;text-wrap:balance}
+.head p{font-size:19px;line-height:1.25;margin-top:3px}.head a{color:#1f5fa8;font-weight:600}
+.place{display:grid;grid-template-columns:minmax(0,1fr) clamp(142px,41%,215px);background:#262328;color:#fff;overflow:hidden}
+.place>div{align-self:center;padding:12px 4px 12px 16px}.place .num{display:inline-grid;vertical-align:middle;width:36px;height:36px;font-size:21px;background:#c31f3c;margin-bottom:8px}
+.place b{display:block;font-size:27px;line-height:1.05;font-weight:700}.place div>span:not(.num){display:block;margin-top:4px;font-size:20px;line-height:1.15;color:#f0b9c5}
+.place i{display:inline-block;vertical-align:middle;margin-bottom:8px;margin-left:8px;font-style:normal;font-weight:600;font-size:18px;color:#ddd8db}.place em{display:block;margin-top:8px;font-style:normal;font-weight:600;color:#8fc1f5}
 .map{display:block;width:100%;background:#4c6a34}
 .map text{font-family:inherit;font-weight:700}
 .dash{animation:walk 1s linear infinite}@keyframes walk{to{stroke-dashoffset:var(--o)}}
 .how{padding:16px;background:#fff}.how b{display:block;font-weight:700;margin-bottom:2px}
-.model{position:relative;background:#262328;overflow:hidden}
-.model div{position:relative;max-width:400px;margin:-24px auto}
-.model img,.model svg{display:block;width:100%;height:auto}.model img~svg{position:absolute;inset:0;height:100%}
+.model{position:relative;display:block;width:100%;padding:0;color:#fff}.model>span:first-child,#big div{position:relative;display:block;margin:-10px 0}
+.model img,.model svg,#big div>*{display:block;width:100%;height:auto}.model img~svg,#big img~svg{position:absolute;inset:0;height:100%}
+.model .zoomed{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;background:#121013;font-size:15px;font-weight:600;line-height:1}.model .zoomed svg{position:static;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.500}
+#big{margin:auto;width:min(94vw,440px);max-height:92vh;padding:0;border:0;border-radius:14px;background:#262328;color:#fff;overflow:auto}#big::backdrop{background:rgba(18,16,19,.8)}#big h2{padding:14px 56px 0 16px}#big div{margin:0}#big button{position:absolute;z-index:1;right:4px;top:4px;width:48px;height:48px;font-size:30px;line-height:1}
+#more{position:fixed;z-index:4;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0 12px;background:#e4eefa;color:#17487f;font-weight:600;box-shadow:0 -1px 0 #b9cfe8}#more svg,.ban svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.spot+.spot{margin-top:18px}.spot,.how{scroll-margin-top:8px}
+.ban{background:#1f5fa8;color:#fff}.ban .wrap{display:flex;align-items:center;height:46px}.ban a{flex:1;min-width:0;height:46px;display:flex;align-items:center;gap:10px;padding-left:14px;color:#fff;text-decoration:none;font-weight:600}.ban a>span{flex:1;overflow:hidden;white-space:nowrap}.ban button{flex:none;width:48px;height:46px;display:grid;place-items:center}.ban button svg{fill:currentColor;stroke:none}
+.roll{display:inline-flex;animation:roll linear infinite;will-change:transform}.ban.still .roll{animation-play-state:paused}.roll span span{display:inline-block;padding-right:28px}.roll span span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:28px;border-radius:50%;background:#a9cdf3;vertical-align:middle}@keyframes roll{to{transform:translateX(var(--w))}}
+#p-home{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1.3fr 1fr 1fr;gap:9px;min-height:min(640px,calc(100vh - 184px - env(safe-area-inset-bottom)));min-height:min(640px,calc(100dvh - 184px - env(safe-area-inset-bottom)))}#p-home:has(.next){grid-template-rows:auto 1.3fr 1.3fr 1fr 1fr}.tile.follow{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:#1f5fa8;color:#fff}.tile.follow b{font-size:19px}.tile.follow svg{position:static;flex:none;width:24px;height:24px;margin:0;fill:#fff;stroke:none}#p-home h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:3px 10px 3px 48px;border-radius:12px;background:#fff;color:#262328;text-decoration:none;line-height:1.15}.tile b{font-size:22px;font-weight:700;line-height:1.1}.tile span{color:#5d565b;margin-top:3px}
+.tile>svg{position:absolute;left:12px;top:50%;margin-top:-13px;width:26px;height:26px;fill:none;stroke:#c31f3c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tile.wide{grid-column:1/-1;min-height:58px;padding:5px 45% 5px 16px;background:#262328;color:#fff}.tile.wide b{font-size:27px}.tile.wide span{color:#ddd8db}.tile.wide img{position:absolute;right:0;top:0;width:44%;height:100%;object-fit:cover}
+.tile.wide.next>*{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tile.wide.next{min-height:0;padding:7px 14px;background:#e4eefa;border:2px solid #1f5fa8;color:#262328}.tile.wide.next b{font-size:20px}.tile.wide.next span{color:#17487f;margin:0;font-weight:600}
+.tile.red{background:#c31f3c;color:#fff}.tile.red span{color:#ffe3e8}.tile.red>svg{stroke:#fff}
+.page{padding-bottom:28px}.page>:not(.nav){margin-left:12px;margin-right:12px}.page h2{padding-left:4px}
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 12px}.lines>.ev{display:grid}.ev p{margin-top:6px}.ev div>a{display:inline-block;padding:8px 0 4px}.lines .ev time{color:#17487f;font-weight:600;line-height:1.2}
+#p-review iframe{display:block;width:100%;height:calc(100vh - 175px);height:calc(100dvh - 175px);margin:0!important;border:0;background:#fff}
 .row .num.tba{background:#8d868b}.soon{padding:16px;background:#fff}
 .model text{font-family:inherit;font-weight:700}
 .eat{color:#8a1730;font-weight:600}
@@ -68,10 +81,10 @@ h2 i{font-style:normal;font-size:16px;font-weight:600;border-radius:5px;padding:
 .btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin:12px 16px 0;border-radius:8px;background:#1f5fa8;color:#fff;font-weight:600;text-decoration:none}.btn.red{background:#c31f3c}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#121013;padding-bottom:env(safe-area-inset-bottom)}
-.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .tabs a{display:grid;place-items:center;align-content:center;gap:2px;height:64px;color:#cfc9cd;text-decoration:none;font-weight:600;font-size:16px;border-top:3px solid transparent}
 .tabs a[aria-current]{color:#fff;border-color:#c31f3c}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#site{position:relative;height:calc(100vh - 137px - env(safe-area-inset-bottom));height:calc(100dvh - 137px - env(safe-area-inset-bottom));overflow:hidden;background:#46602f;touch-action:none;user-select:none;-webkit-user-select:none}
+#site{position:relative;height:calc(100vh - 123px - env(safe-area-inset-bottom));height:calc(100dvh - 123px - env(safe-area-inset-bottom));overflow:hidden;background:#46602f;touch-action:none;user-select:none;-webkit-user-select:none}
 #land{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}#land img,#land svg{position:absolute;display:block;max-width:none}#land svg{left:0;top:0;overflow:visible}
 .pin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:34px;padding:0 10px;border-radius:7px;background:#fff;color:#121013;font-size:18px;font-weight:700;line-height:1;box-shadow:0 1px 5px rgba(20,18,22,.6)}
 .pin::before{content:"";position:absolute;inset:-6px 0}
@@ -83,25 +96,35 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .pin.on{background:#c31f3c;color:#fff;z-index:3}.pin.on::after{border-top-color:#c31f3c}
 .pin svg{width:20px;height:20px;fill:currentColor}
 .go{position:absolute;z-index:4;left:0;right:0;top:0;padding:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
-.go button,.zoom button{flex:none;height:44px;padding:0 14px;border-radius:8px;background:#121013;color:#fff;font-weight:600;box-shadow:0 1px 5px rgba(20,18,22,.5)}
-.zoom{position:absolute;z-index:4;right:10px;top:64px;display:grid;gap:8px}.zoom button{width:44px;padding:0;font-size:26px;line-height:1}
+.go a,.go button,.zoom button{flex:none;height:44px;padding:0 14px;border-radius:8px;background:#121013;color:#fff;font-weight:600;box-shadow:0 1px 5px rgba(20,18,22,.5)}
+.go a{display:flex;align-items:center;text-decoration:none;background:#c31f3c}.zoom{position:absolute;z-index:4;right:10px;top:64px;display:grid;gap:8px}.zoom button{width:44px;padding:0;font-size:26px;line-height:1}
 .card{position:absolute;z-index:6;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:52%;overflow:auto;background:#fff;border-radius:14px 14px 0 0;padding:14px 16px 16px;box-shadow:0 -3px 14px rgba(20,18,22,.35);touch-action:pan-y;user-select:text;-webkit-user-select:text}
 .card h2{padding:0 52px 0 0;font-size:26px;line-height:1.1}.card p{margin-top:6px}.card .x{position:absolute;right:6px;top:4px;width:48px;height:48px;font-size:30px;line-height:1;color:#5d565b}
 .card a:not(.btn){display:block;padding:10px 0;border-top:1px solid #e6e2da;color:#1f5fa8;font-weight:600;text-decoration:none}.card a span{display:block;color:#5d565b;font-weight:500}.card .btn{margin:12px 0 0;width:100%}.card ul{list-style:none;padding:0;margin-top:10px}
 .lines{background:#fff;border-radius:10px;overflow:hidden}.lines>*{display:block;padding:12px 14px;border-top:1px solid #e6e2da}.lines>:first-child{border-top:0}.lines b{font-weight:600}.lines span{display:block;color:#5d565b}.lines a{color:#1f5fa8;font-weight:600;text-decoration:none}.lines a span{font-weight:500}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-height:620px){.tile.wide b{font-size:22px}.tile b{font-size:20px}.tile span{margin-top:1px;font-size:16px}#p-home{gap:7px;padding:7px 12px}.head{padding:0 16px 8px}.head h1{font-size:22px}.head p{font-size:16px;line-height:1.2;margin-top:2px}.place>div{padding:8px 4px 8px 16px}.place{grid-template-columns:minmax(0,1fr) 128px}.place b{font-size:23px}.place div>span:not(.num){font-size:17px}.place .num{width:30px;height:30px;font-size:18px;margin-bottom:4px}.place em{margin-top:4px}}
+@media (max-width:350px),(max-height:560px){.tile:not(.next) span{display:none}.tile.follow b{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.ban a>span{overflow-x:auto;scrollbar-width:none}.ban button,.roll [aria-hidden]{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img src="art/logo.webp" alt="Florida Fire and EMS Conference"><img class="patch" src="art/patch.webp" alt="Orange County Fire Rescue Training"></div></header>
-<div id="all">
+<header class="top"><div class="wrap"><a href="#" data-home aria-label="Home"><img src="art/logo.webp" alt="Florida Fire and EMS Conference"></a><img class="patch" src="art/patch.webp" alt="Orange County Fire Rescue Training"></div></header>
+<div class="ban" id="ban" role="region" aria-label="Announcements" hidden><div class="wrap"><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5H4zM18.500 9a4 4 0 0 1 0 6"/></svg><span id="roll"></span></a><button id="hold" aria-label="Stop the banner"></button></div></div>
+<main class="wrap" id="p-home" hidden></main>
+<div id="all" hidden>
+<div class="wrap nav"><a href="#" data-home>&#8249;&nbsp; Home</a><h1>Classes</h1></div>
 <div class="tools"><div class="wrap"><div class="days" role="group" aria-label="Day"></div><div class="find"><input type="search" id="q" placeholder="Search classes or places" aria-label="Search classes or places" autocomplete="off"><button id="mine" aria-pressed="false">My classes</button></div></div></div>
 <main class="wrap" id="list"></main>
 </div>
 <main class="wrap" id="one" style="padding-left:0;padding-right:0" hidden></main>
-<main id="map" style="padding:0" hidden><div id="site" role="application" aria-label="Map of the whole training center. Drag to move, pinch to zoom."><div id="land"></div><div id="pins"></div><div class="go"><button data-go="wc">Bathrooms</button><button data-go="5">Lunch</button><button data-go="7">TV</button><button data-go="14">Education Building</button><button data-go="car">Parking</button></div><div class="zoom"><button data-z="1.6" aria-label="Zoom in">+</button><button data-z="0.625" aria-label="Zoom out">&minus;</button></div><div class="card" id="card" hidden></div></div></main>
-<main class="wrap" id="updates" hidden></main>
-<nav class="tabs" aria-label="Pages"><div><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Classes</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/></svg>Map</a><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5H4zM18.500 9a4 4 0 0 1 0 6"/></svg>Updates</a></div></nav>
+<main id="map" style="padding:0" hidden><div id="site" role="application" aria-label="Map of the whole training center. Drag to move, pinch to zoom."><div id="land"></div><div id="pins"></div><div class="go"><a href="#" data-home>&#8249;&nbsp; Home</a><button data-go="wc">Bathrooms</button><button data-go="5">Lunch</button><button data-go="7">TV</button><button data-go="14">Education Building</button><button data-go="car">Parking</button></div><div class="zoom"><button data-z="1.6" aria-label="Zoom in">+</button><button data-z="0.625" aria-label="Zoom out">&minus;</button></div><div class="card" id="card" hidden></div></div></main>
+<main class="wrap page" id="p-events" hidden></main>
+<main class="wrap page" id="p-updates" hidden></main>
+<main class="wrap page" id="p-lunch" hidden></main>
+<main class="wrap page" id="p-review" hidden></main>
+<button id="more" hidden></button>
+<dialog id="big" aria-label="Larger view"></dialog>
+<nav class="tabs" aria-label="Pages"><div><a href="#" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg>Home</a><a href="#classes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Classes</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/></svg>Map</a><a href="#events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg>Events</a><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5H4zM18.500 9a4 4 0 0 1 0 6"/></svg>Updates</a></div></nav>
 <script type="text/plain" id="schedule">
 4 | 08:00 | 17:00 | 3-1 + 3-2 | 1st and 10 Engine
 4 | 08:00 | 17:00 | 3-3 | Grip-It-N-Rip-It
@@ -128,14 +151,38 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <script type="text/plain" id="updates-file">
 # Conference updates. Lunch times, announcements and review links. Both pages read this file.
 # lunch | 4 or 5 or all | 11:30 | 12:15 | class name
-# news | 4 to 8 or all | what to announce
+# news | 4 to 8 or all | what to announce (to 6 08:00 shows it until Wednesday the 6th at 8 AM)
 # review | class name or all | https://forms.gle/...
 # toilet | name | left top (on the 1448 by 636 map)
-review | all | https://forms.gle/neqscMV3uFoMaKo29
+news | to 6 08:00 | Join us Tuesday evening at The Pub at Pointe Orlando for our annual Ice Breaker! January 5, 6 PM to 8 PM. 9101 International Dr #1003, Orlando, FL 32819
+# follow | link to a Facebook or Instagram page, shown on the home page
+follow | https://www.facebook.com/FlFireChiefsAssociation
+review | all | https://docs.google.com/forms/d/e/1FAIpQLSc48o2D527YePPGUsoPJi02gQEcAXCVkpoFd2L8JZBLzuIQVg/viewform
+# event | 4 to 8 | start | end or - | name | place | banner or - (banner shows it in the rolling banner) | more details, if any
+# From the conference's own schedule dated December 31, 2026. Check it again before January 4.
+event | 4 | 08:00 | 17:00 | Registration open | Convention Center, South Foyer
+event | 5 | 07:30 | 17:00 | Registration open | Convention Center, South Foyer
+event | 5 | 08:30 | 17:30 | Free class: Resuscitate Florida: High-Performance CPR | Convention Center, S330-EF
+event | 5 | 08:30 | 17:30 | Free class: Emergency Airway Management | Convention Center, S330-GH
+event | 5 | 18:00 | 20:00 | Annual Ice Breaker | The Pub at Pointe Orlando, 9101 International Dr #1003, Orlando, FL 32819 | banner | Enjoy hors d’oeuvres, reconnect with familiar faces, and make new connections with fire and EMS professionals from across the state. Drink tickets are included with paid conference registration and will be distributed at check-in. A cash bar will also be available throughout the evening.
+event | 6 | 07:30 | 17:00 | Registration open | Convention Center, South Foyer
+event | 6 | 08:00 | 09:45 | Opening Ceremony and FFCA Awards | Convention Center, S330-EFGH | banner
+event | 6 | 10:00 | 11:45 | Keynote: Fire Service Success: The Basics | Convention Center, S330-EFGH | banner
+event | 6 | 12:00 | 17:00 | Tradeshow open | Convention Center, Exhibit Hall | banner
+event | 7 | 07:30 | 17:00 | Registration open | Convention Center, South Foyer
+event | 7 | 09:00 | 10:00 | Keynote: Fire Chief and Officer Survival in 2027 | Convention Center, S330-EF | banner
+event | 7 | 09:00 | 17:00 | PIO Symposium | Convention Center, S230-CDE
+event | 7 | 10:00 | 17:00 | Tradeshow open | Convention Center, Exhibit Hall | banner
+event | 8 | 07:30 | 12:00 | Registration open | Convention Center, South Foyer
+event | 8 | 08:30 | 14:00 | Pre-Hospital Blood Management | Convention Center, S230-CD
+event | 8 | 09:00 | 10:00 | Hot Topics Forum: Aging Fast, Responding Faster | Convention Center, Exhibit Hall
+event | 8 | 09:00 | 13:00 | Tradeshow open | Convention Center, Exhibit Hall | banner
+event | 8 | 10:00 | 12:00 | National Gatekeeper Suicide Prevention Training | Convention Center, S230-A
+event | 8 | 10:15 | 11:45 | Hot Topics Forum: Image Management | Convention Center, Exhibit Hall
 </script>
 <script>
 {
-const ART=k=>`art/${k.replace("+","_")}.webp`, SAMPLE=false, META={"view":{"x":0,"y":-20,"w":3460,"pxw":1448,"pxh":636},"over":{"1":[224,153.33333333333334,100,224],"2":[429.3333333333333,154.66666666666666,100,208.66666666666666],"3":[615.3333333333334,190,128.66666666666666,183.33333333333334],"4":[752,162.66666666666666,303.3333333333333,257.3333333333333],"5":[1076,175.33333333333334,178,316.6666666666667],"6":[1286,181.33333333333334,146.66666666666666,174],"7":[40.666666666666664,162.66666666666666,134.66666666666666,250],"8":[147.33333333333334,456,134,128.66666666666666],"9":[343.3333333333333,458,127.33333333333333,86.66666666666667],"10":[464.6666666666667,450.6666666666667,169.33333333333334,95.33333333333333],"11":[638,442,166.66666666666666,167.33333333333334],"12":[857.3333333333334,477.3333333333333,180,158.66666666666666],"13":[307.3333333333333,204.66666666666666,116,218.66666666666666],"1-1":[230.66666666666666,230,86.66666666666667,147.33333333333334],"1-2":[224,214.66666666666666,92.66666666666667,148],"1-3":[224,200,92.66666666666667,147.33333333333334],"1-4":[231.33333333333334,184.66666666666666,92.66666666666667,148],"1-5":[231.33333333333334,170,92.66666666666667,147.33333333333334],"1-R":[230,153.33333333333334,88,134.66666666666666],"2-1":[436,215.33333333333334,86.66666666666667,148],"2-2":[436.6666666666667,200.66666666666666,92.66666666666667,147.33333333333334],"2-3":[436.6666666666667,185.33333333333334,92.66666666666667,147.33333333333334],"2-4":[429.3333333333333,170.66666666666666,92.66666666666667,147.33333333333334],"2-5":[429.3333333333333,165.33333333333334,92.66666666666667,137.33333333333334],"2-R":[435.3333333333333,154.66666666666666,88,133.33333333333334],"3-1":[615.3333333333334,218.66666666666666,126.66666666666667,154.66666666666666],"3-2":[615.3333333333334,204.66666666666666,128.66666666666666,162],"3-3":[615.3333333333334,190,128,164],"3-R":[616.6666666666666,200,118,130],"1-1+2":[224,214.66666666666666,93.33333333333333,162.66666666666666],"2-1+2":[436,200.66666666666666,93.33333333333333,162.66666666666666],"3-1+2":[615.3333333333334,204.66666666666666,128.66666666666666,168.66666666666666],"4-burn":[765.3333333333334,218,50.666666666666664,155.33333333333334],"4-flashover":[824.6666666666666,188.66666666666666,87.33333333333333,68.66666666666667],"4-fuel":[878,236,84,125.33333333333333],"4-propane":[996.6666666666666,211.33333333333334,57.333333333333336,99.33333333333333],"4-tanker":[922,310.6666666666667,97.33333333333333,94.66666666666667],"4-vessel":[825.3333333333334,334,54,48],"4-vehicle":[865.3333333333334,351.3333333333333,65.33333333333333,52]},"tags":{"1":[[163.1,401.2],[163.1,347.2],[163.1,293.3],[163.1,239.3],[163.1,185.3]],"2":[[147.4,408.5],[147.4,354.6],[147.4,300.6],[147.4,246.6],[147.4,192.6]],"3":[[140.4,320.8],[140.4,276],[140.4,231.2]]}}, V=META.view;
+const ART=k=>`art/${k.replace("+","_")}.webp`, EMBED=true, SAMPLE=false, META={"view":{"x":0,"y":-20,"w":3460,"pxw":1448,"pxh":636},"over":{"1":[224,153.33333333333334,100,224],"2":[429.3333333333333,154.66666666666666,100,208.66666666666666],"3":[615.3333333333334,190,128.66666666666666,183.33333333333334],"4":[752,162.66666666666666,303.3333333333333,257.3333333333333],"5":[1076,175.33333333333334,178,316.6666666666667],"6":[1286,181.33333333333334,146.66666666666666,174],"7":[40.666666666666664,162.66666666666666,134.66666666666666,250],"8":[147.33333333333334,456,134,128.66666666666666],"9":[343.3333333333333,458,127.33333333333333,86.66666666666667],"10":[464.6666666666667,450.6666666666667,169.33333333333334,95.33333333333333],"11":[638,442,166.66666666666666,167.33333333333334],"12":[857.3333333333334,477.3333333333333,180,158.66666666666666],"13":[307.3333333333333,204.66666666666666,116,218.66666666666666],"1-1":[230.66666666666666,230,86.66666666666667,147.33333333333334],"1-2":[224,214.66666666666666,92.66666666666667,148],"1-3":[224,200,92.66666666666667,147.33333333333334],"1-4":[231.33333333333334,184.66666666666666,92.66666666666667,148],"1-5":[231.33333333333334,170,92.66666666666667,147.33333333333334],"1-R":[230,153.33333333333334,88,134.66666666666666],"2-1":[436,215.33333333333334,86.66666666666667,148],"2-2":[436.6666666666667,200.66666666666666,92.66666666666667,147.33333333333334],"2-3":[436.6666666666667,185.33333333333334,92.66666666666667,147.33333333333334],"2-4":[429.3333333333333,170.66666666666666,92.66666666666667,147.33333333333334],"2-5":[429.3333333333333,165.33333333333334,92.66666666666667,137.33333333333334],"2-R":[435.3333333333333,154.66666666666666,88,133.33333333333334],"3-1":[615.3333333333334,218.66666666666666,126.66666666666667,154.66666666666666],"3-2":[615.3333333333334,204.66666666666666,128.66666666666666,162],"3-3":[615.3333333333334,190,128,164],"3-R":[616.6666666666666,200,118,130],"1-1+2":[224,214.66666666666666,93.33333333333333,162.66666666666666],"2-1+2":[436,200.66666666666666,93.33333333333333,162.66666666666666],"3-1+2":[615.3333333333334,204.66666666666666,128.66666666666666,168.66666666666666],"4-burn":[765.3333333333334,218,50.666666666666664,155.33333333333334],"4-flashover":[824.6666666666666,188.66666666666666,87.33333333333333,68.66666666666667],"4-fuel":[878,236,84,125.33333333333333],"4-propane":[996.6666666666666,211.33333333333334,57.333333333333336,99.33333333333333],"4-tanker":[922,310.6666666666667,97.33333333333333,94.66666666666667],"4-vessel":[825.3333333333334,334,54,48],"4-vehicle":[865.3333333333334,351.3333333333333,65.33333333333333,52]},"tags":{"1":[[163.1,401.2],[163.1,347.2],[163.1,293.3],[163.1,239.3],[163.1,185.3]],"2":[[147.4,408.5],[147.4,354.6],[147.4,300.6],[147.4,246.6],[147.4,192.6]],"3":[[140.4,320.8],[140.4,276],[140.4,231.2]]}}, V=META.view;
 // Used by both the TV page and the phone page, so places, walks and class times always match.
 // Place names, where each label sits on the map, and the walk to it from the TV. The last number is extra feet the shortened back lot hides.
 const P={1:['Tower 1',290,142,'H256V410'],2:['Tower 2',480,142,'H480V410'],3:['Burn Building',676,394,'H676V416'],4:['Prop Field',868,164,'H868V390'],13:['Ladder Truck',366,412,'H366'],5:['CPAT Building',1112,508,'H1094'],6:['Extrication Field',1322,118,'H1045V168H1290V206',118],7:['Large Pavilion',110,158,''],8:['Spec Ops Pavilion',214,604,'H211V482'],9:['Hazmat Pad',392,560,'H400V482'],10:['Rubble Pile',565,560,'H552V482'],11:['Collapse Prop',724,612,'H706V482'],12:['Trench',1052,566,'H928V478L946 498V512'],14:['Education Building',170,92,'V204H2',515]};
@@ -166,15 +213,17 @@ const ALL=$('#schedule').textContent.trim().split('\n').map(l=>l.split('|').map(
  const [a,b]=at,two=b&&a.p===b.p&&!r[3].includes('>')&&a.f+'+'+b.f;if(two&&META.over[a.p+'-'+two])at=[{p:a.p,f:two}];return{d:+r[0],s:mins(r[1]),e:mins(r[2]),...(at[0]||{p:99,f:''}),at,then:r[3].includes('>'),c:r[4]}}).sort((a,b)=>a.d-b.d||a.s-b.s||a.p-b.p||(a.f<b.f?-1:1));
 const LUNCH='Lunch is at the CPAT Building around noon. Times vary by class.';
 // Lunch times, announcements and review links from updates.txt.
-let UP;const readUpdates=t=>{const u={lunch:[],news:[],review:{},toilet:[]},day=x=>x==='all'?0:+x,low=x=>x.toLowerCase();
+let UP;const readUpdates=t=>{const u={lunch:[],news:[],review:{},toilet:[],events:[],follow:''},day=x=>x==='all'?0:+x,low=x=>x.toLowerCase();
  for(const l of t.split(/\r?\n/)){if(!l.trim()||l[0]==='#')continue;const [k,...r]=l.split('|').map(x=>x.trim());
   if(k==='lunch'&&/^\d{1,2}:\d\d$/.test(r[1])&&/^\d{1,2}:\d\d$/.test(r[2])&&r[3])u.lunch.push({d:day(r[0]),s:mins(r[1]),e:mins(r[2]),c:low(r[3])});
-  if(k==='news'&&r[1])u.news.push({d:day(r[0]),t:r.slice(1).join(' | ')});
+  if(k==='news'&&r[1]){const [,e,h]=/^to (\d)(?: (\d{1,2}:\d\d))?$/.exec(r[0])||[];u.news.push({d:e?0:day(r[0]),to:e?e*1440+(h?mins(h):1440):1e9,t:r.slice(1).join(' | ')})}
+  if(k==='follow'&&/^https:\/\/(www\.)?(facebook|instagram)\.com\//.test(r[0]))u.follow=r[0];
   if(k==='review'&&/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(r[1]))u.review[low(r[0])]=r[1];
+  if(k==='event'&&DAYS[r[0]]&&/^\d{1,2}:\d\d$/.test(r[1])&&r[3])u.events.push({d:+r[0],s:mins(r[1]),e:/^\d{1,2}:\d\d$/.test(r[2])?mins(r[2]):0,t:r[3],p:r[4]||'',b:r[5]==='banner',more:r[6]||''});
   if(k==='toilet'&&r[1])u.toilet.push([r[0],...r[1].split(/\s+/).map(Number)])}
  UP=u};
 readUpdates($('#updates-file').textContent);
-const lunchOf=c=>UP.lunch.find(l=>(!l.d||l.d===c.d)&&l.c===c.c.toLowerCase()), news=d=>UP.news.filter(n=>!n.d||n.d===d), reviewOf=c=>UP.review[c.c.toLowerCase()]||UP.review.all;
+const lunchOf=c=>UP.lunch.find(l=>(!l.d||l.d===c.d)&&l.c===c.c.toLowerCase()), news=(d,m=0)=>UP.news.filter(n=>(!n.d||n.d===d)&&d*1440+m<n.to), reviewOf=c=>UP.review[c.c.toLowerCase()]||UP.review.all;
 // Picks up changes while the page is open. With no internet the built-in copy stays.
 const liveUpdates=(url,changed)=>{let last='';const get=async()=>{try{const r=await fetch(url+'?'+Math.floor(Date.now()/60000),{cache:'no-store'}),t=await r.text();if(r.ok&&t.startsWith('# Conference updates')&&t!==last){last=t;readUpdates(t);changed()}}catch{}};get();setInterval(get,120000)};
 const floor=c=>prop(c)?prop(c)[1]:AWAY(c.p)?c.f||'Classroom to be announced':c.f==='R'?'Roof':c.f.includes('+')?'Floors '+c.f.replace('+',' and '):c.f?'Floor '+c.f:'';
@@ -210,14 +259,14 @@ function list(){
  const state=c=>c.d<n.d||c.d===n.d&&c.e<=n.m?2:c.d===n.d&&c.s<=n.m?1:0;
  // Classes that are over drop to the bottom.
  const groups=[...g.values()].sort((a,b)=>(state(a[0])===2)-(state(b[0])===2));
- $('#list').innerHTML=(SAMPLE?'<p class="sample">These are sample classes. The real schedule is coming.</p>':'')+(wide?'':news(n.d||day).slice(-2).map(x=>`<p class="news">${esc(x.t)}</p>`).join('')+`<p class="lunch">${LUNCH}</p>`)+(groups.map(l=>{const s=state(l[0]);return `<h2>${wide?DAYS[l[0].d]+', ':''}${span(l[0])}${s===1?'<i class="now">Now</i>':s===2?'<i>Ended</i>':''}</h2>${l.map(row).join('')}`}).join('')||`<p class="none">${mine&&!words.length?'Tap the star beside a class to keep it here.':mine?'None of your saved classes match.':words.length?'No classes match. Try a shorter word.':'No classes on '+DAYS[day]+'.'}</p>`);
+ $('#list').innerHTML=(SAMPLE?'<p class="sample">These are sample classes. The real schedule is coming.</p>':'')+(wide?'':`<p class="lunch">${LUNCH}</p>`)+(groups.map(l=>{const s=state(l[0]);return `<h2>${wide?DAYS[l[0].d]+', ':''}${span(l[0])}${s===1?'<i class="now">Now</i>':s===2?'<i>Ended</i>':''}</h2>${l.map(row).join('')}`}).join('')||`<p class="none">${mine&&!words.length?'Tap the star beside a class to keep it here.':mine?'None of your saved classes match.':words.length?'No classes match. Try a shorter word.':'No classes on '+DAYS[day]+'.'}</p>`);
 }
 /* The map zooms to the walk, and labels stay the same size on screen at any zoom. */
 function map(c){
  const key=keyOf(c), o=META.over[key], all=META.over[prop(c)?key:c.p], pts=[[60,250],[160,470],[all[0],all[1]],[all[0]+all[2],all[1]+all[3]]], r=path(walkOf(c));
  if(c.p===6)pts.push([1045,150]);
  let x0=Math.min(...pts.map(p=>p[0]))-40,x1=Math.max(...pts.map(p=>p[0]))+40,y0=Math.min(...pts.map(p=>p[1]))-40,y1=Math.max(...pts.map(p=>p[1]))+40;
- let w=Math.max(520,x1-x0),h=Math.min(V.pxh,Math.max(y1-y0,w/1.25));w=Math.min(V.pxw,w);
+ let w=Math.max(520,x1-x0),h=Math.min(V.pxh,Math.max(y1-y0,w/1.75));w=Math.min(V.pxw,w);
  const mid=(a,b,s,m)=>Math.max(0,Math.min(m-s,(a+b-s)/2));x0=mid(x0,x1,w,V.pxw);y0=mid(y0,y1,h,V.pxh);
  const u=w/Math.min(560,document.documentElement.clientWidth), seg=[];
  if(r){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',r);const L=e.getTotalLength();for(let i=0;i<=80;i++){const p=e.getPointAtLength(L*i/80);seg.push([p.x,p.y])}}
@@ -234,21 +283,29 @@ function map(c){
  const to=label(prop(c)?prop(c)[1]:P[c.p][0],all,'#c31f3c'), from=r?label('Start at the TV',[HERE[0]-9*u,HERE[1]-9*u,18*u,18*u],'#1f5fa8'):'';
  return `<svg class="map" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="Map from the TV at the Large Pavilion to ${P[c.p][0]}">${img('map',[0,0,V.pxw,V.pxh])}${box(c.p)?`<rect x="${o[0]}" y="${o[1]}" width="${o[2]}" height="${o[3]}" fill="#d01c3c" fill-opacity=".7" stroke="#a01028" stroke-width="${2*u}"/>`:AWAY(c.p)?'':img('on-'+key,o)}${line}${from}${to}</svg>`;
 }
-// One place: heading, map, directions and close-up.
-function place(c){
- const m=minutes(walkOf(c)), key=keyOf(c);
+// The 3D view of a place. The small one keeps only the marks that can be read at that size; tapping it opens the large one.
+function model(c,small){
+ const key=keyOf(c), pr=prop(c), r=small?33:24, fs=small?44:31;
+ const tags=HIGH[c.p]?`<svg viewBox="0 0 456 560" aria-hidden="true">${META.tags[c.p].map(([x,y],i)=>{const hot=!c.f||hasFloor(c,String(i+1));return small&&!hot?'':`<path d="M74 ${y}H${x-6}" stroke="#77717b" stroke-width="${small?4:2}"/><circle cx="48" cy="${y}" r="${r}" fill="${hot?'#c31f3c':'#4a454d'}"/><text x="48" y="${y+fs*.35}" text-anchor="middle" font-size="${fs}" fill="#fff">${i+1}</text>`}).join('')}</svg>`:'';
+ return (box(c.p)?boxPic(c.p,ART('map')):`<img src="${ART('close-'+key)}" width="456" height="560" alt="${P[c.p][0]}${c.f?' with '+floor(c).toLowerCase()+' in red':''}">`)+(c.p===4?(small?'':propTags(c.f)):AWAY(c.p)?(small?'':entrance()):tags);
+}
+// One place: name and 3D view side by side, then the map, then the directions.
+function place(c,i,all){
+ const m=minutes(walkOf(c)), n=all.at.length, first=all.then?(i?'Then go here':'Start here'):(i?'Second place':'First place');
  const up=prop(c)?` The class is at the ${prop(c)[1].toLowerCase()}, marked in red.`:c.f.includes('+')?` The class uses ${floor(c).toLowerCase()}.`:c.f==='R'?' Then take the stairs up to the roof.':+c.f>1?` Then take the stairs up to floor ${c.f}.`:'';
- const tags=HIGH[c.p]?`<svg viewBox="0 0 456 560" aria-hidden="true">${META.tags[c.p].map(([x,y],i)=>{const hot=!c.f||hasFloor(c,String(i+1));return `<path d="M74 ${y}H${x-6}" stroke="#77717b" stroke-width="2"/><circle cx="48" cy="${y}" r="24" fill="${hot?'#c31f3c':'#4a454d'}"/><text x="48" y="${y+11}" text-anchor="middle" font-size="31" fill="#fff">${i+1}</text>`}).join('')}</svg>`:'';
- return `<div class="place"><span class="num">${c.p}</span><span><b>${P[c.p][0]}</b><span>${floor(c)}</span></span><em>${m?m+' min walk':''}</em></div>
- ${map(c)}<div class="how"><b>From the TV at the Large Pavilion</b>${HOW[c.p]||'Follow the blue line to the red box.'}${up}</div><a class="btn" href="#map/${prop(c)?c.p+'-'+c.f:c.p}">See it on the full map</a><div style="height:16px"></div>
- <div class="model"><div>${box(c.p)?boxPic(c.p,ART('map')):`<img src="${ART('close-'+key)}" width="456" height="560" alt="${P[c.p][0]}${c.f?' with '+floor(c).toLowerCase()+' in red':''}">`}${c.p===4?propTags(c.f):AWAY(c.p)?entrance():tags}</div></div>`;
+ return `<section class="spot"${i?` data-part="${P[c.p][0]}"`:''}><div class="place"><div><span class="num">${c.p}</span>${n>1?`<i>${first}</i>`:''}<b>${P[c.p][0]}</b><span>${floor(c)}</span>${m?`<em>${m} min walk from the TV</em>`:''}</div><button class="model" data-big="${i}" aria-label="Enlarge the 3D view of ${P[c.p][0]}"><span>${model(c,true)}</span><span class="zoomed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M20 14v6h-6M4 4l7 7M20 20l-7-7"/></svg>Enlarge</span></button></div>
+ ${map(c)}<div class="how"${i?'':' data-part="directions"'}><b>From the TV at the Large Pavilion</b>${HOW[c.p]||'Follow the blue line to the red box.'}${up}</div><a class="btn" href="#map/${prop(c)?c.p+'-'+c.f:c.p}">See it on the full map</a></section>`;
 }
 function one(c){
- const on=saved.has(c.id), n=now(), began=c.d<n.d||c.d===n.d&&c.s<=n.m; // directions come first until the class has started
- const review=reviewOf(c)?`<a class="btn red" style="margin:0 16px 18px" href="${esc(reviewOf(c))}" target="_blank" rel="noopener">Leave a review</a>`:'';
- $('#one').innerHTML=`<div class="nav"><a href="#">&#8249;&nbsp; All classes</a><button class="star" data-id="${esc(c.id)}" aria-pressed="${on}">${STAR}<span>${on?'Saved':'Save'}</span></button></div>
- <div class="head"><h1 tabindex="-1">${esc(c.c)}</h1><p>${DAYS[c.d]}, January ${c.d}<br>${span(c)}</p>${lunchOf(c)?`<p class="eat">Lunch ${span(lunchOf(c))} at the CPAT Building</p>`:c.s<720&&c.e>720?`<p>${LUNCH}</p>`:''}</div>${began?review:''}
- ${c.at.length?'':'<p class="soon">The place for this class will be posted here soon.</p>'}${c.at.map((a,i)=>(c.at.length>1?`<h2 class="part">${c.then?(i?'Then go to':'Start here'):(i?'Second place':'First place')}</h2>`:'')+place(a)).join('')}${began?'':`<div style="height:18px"></div>${review}`}`;
+ const on=saved.has(c.id), n=now(), began=c.d<n.d||c.d===n.d&&c.s<=n.m; // the review link turns red once the class has started
+ $('#one').innerHTML=`<div class="nav"><a href="#classes">&#8249;&nbsp; Classes</a>${reviewOf(c)?`<a class="rev${began?' on':''}" href="#review">Review</a>`:''}<button class="star" data-id="${esc(c.id)}" aria-pressed="${on}">${STAR}<span>${on?'Saved':'Save'}</span></button></div>
+ <div class="head"><h1 tabindex="-1">${esc(c.c)}</h1><p>${DAYS[c.d]}, January ${c.d}, ${span(c)}</p>${c.at.length>1?`<p><b>Two places:</b> ${where(c)}</p>`:''}${lunchOf(c)?`<p class="eat">Lunch ${span(lunchOf(c))} at the CPAT Building</p>`:c.s<720&&c.e>720?'<p><a href="#lunch">Lunch</a> around noon at the CPAT Building</p>':''}</div>
+ ${c.at.length?'':'<p class="soon">The place for this class will be posted here soon.</p>'}${c.at.map((a,i)=>place(a,i,c)).join('')}${reviewOf(c)?'<a class="btn red" style="margin:18px 16px 0" href="#review">Leave a review</a>':''}`;
+}
+// Names what is still below the screen on a class page, so nobody misses it.
+function more(){
+ const b=$('#more'), end=innerHeight-108, l=$('#one').hidden?[]:[...document.querySelectorAll('#one [data-part]')].filter(e=>e.getBoundingClientRect().top>end-40), t=l.map(e=>e.dataset.part).join(' and ');
+ b.hidden=!l.length;if(t&&b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<span>More below: ${t}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`}b.to=l[0];
 }
 /* ---------- the whole-property map ---------- one unit is one point of the 1448 by 636 map; the picture starts further north and west */
 const K=.4185,F={w:6640*K,h:3100*K,x:3180*K,y:1380*K}, plan=(x,y)=>[(4.97*x-1243.7)*K,(4.97*y-1837.2)*K], pt=(x,y)=>[x+F.x,y+F.y];
@@ -299,34 +356,84 @@ function pinUp(){spots=SPOTS();pins.innerHTML=spots.map(([k,n,,c])=>`<button cla
   if(b?.dataset.go){const g=b.dataset.go;if(P[g])return choose(g==='7'?'tv':g);const l=spots.filter(s=>s[3]===g&&s[0]!=='gate');choose('');return see(l.map(s=>s[2]))}
   if(b?.classList.contains('x')||!e.target.closest('.card,.go,.zoom')&&moved<10)choose('')});
  new ResizeObserver(()=>{if(!$('#map').hidden&&Z)paint()}).observe(site)}
-/* ---------- updates ---------- */
-function updates(){
- const names=[...new Map(ALL.map(c=>[c.c,c])).values()], rev=names.filter(c=>UP.review[c.c.toLowerCase()]), eat=UP.lunch.length?ALL.filter(lunchOf):[];
- $('#updates').innerHTML=`<h2>Announcements</h2>${UP.news.length?`<div class="lines">${[...UP.news].reverse().map(n=>`<div><b>${esc(n.t)}</b>${n.d?`<span>${DAYS[n.d]}, January ${n.d}</span>`:''}</div>`).join('')}</div>`:'<p class="lunch" style="margin:0">Nothing new right now.</p>'}
- <h2>Lunch</h2><p class="lunch" style="margin:0 0 8px">${LUNCH}</p>${eat.length?OPEN.map(d=>[d,eat.filter(c=>c.d===d)]).filter(x=>x[1].length).map(([d,l])=>`<div class="lines" style="margin-bottom:8px"><div><b>${DAYS[d]}</b></div>${l.sort((a,b)=>lunchOf(a).s-lunchOf(b).s).map(c=>`<div>${span(lunchOf(c))}<span>${esc(c.c)}</span></div>`).join('')}</div>`).join(''):''}<a class="btn" style="margin:8px 0 0" href="#map/5">Show the CPAT Building</a>
- <h2>Reviews</h2>${rev.length||UP.review.all?`<div class="lines">${UP.review.all?`<a href="${esc(UP.review.all)}" target="_blank" rel="noopener">Leave a review<span>One form for every class and the conference</span></a>`:''}${rev.map(c=>`<a href="${esc(UP.review[c.c.toLowerCase()])}" target="_blank" rel="noopener">${esc(c.c)}</a>`).join('')}</div>`:'<p class="lunch" style="margin:0">The review form will be posted here.</p>'}`;
+/* ---------- home, events, updates, lunch and review ---------- */
+const HORN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5H4zM18.500 9a4 4 0 0 1 0 6"/></svg>', CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7"/></svg>';
+const sub=t=>`<div class="nav"><a href="#" data-home>&#8249;&nbsp; Home</a><h1 tabindex="-1">${t}</h1></div>`, time=e=>e.e?span(e):clock(e.s), over=(e,n)=>e.d<n.d||e.d===n.d&&(e.e||e.s+60)<=n.m;
+const soon=()=>{const n=now();return UP.events.filter(e=>e.b&&!over(e,n)).sort((a,b)=>a.d-b.d||a.s-b.s)}, said=()=>{const n=now();return UP.news.filter(x=>(!x.d||x.d>=n.d)&&n.d*1440+n.m<x.to).reverse()};
+const full=()=>'https://flfca.memberclicks.net/assets/Events/FFC/FFEC%202027%20WORKING%20SCHEDULE.pdf', go=a=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a);
+let rolling='', still=false;
+function banner(){
+ const l=[...said().map(x=>(x.d?DAYS[x.d]+': ':'')+x.t),...soon().filter(e=>!said().some(x=>x.t.includes(DAYS[e.d])&&x.t.includes(e.p.split(',')[0]))).slice(0,4).map(e=>`${e.t}, ${DAYS[e.d]}, ${time(e)}${e.p?', '+e.p:''}`)], t=l.map(x=>`<span>${esc(x)}</span>`).join('');
+ $('#ban').hidden=!l.length||!['home','all','events'].includes(tab);if($('#ban').hidden)return;
+ if(t!==rolling){rolling=t;const r=$('#roll');r.innerHTML=`<span class="roll"><span>${t}</span></span>`;const e=r.firstChild,w=e.firstChild.offsetWidth,k=Math.ceil(r.clientWidth/w);e.innerHTML=`<span>${t}</span>`+`<span aria-hidden="true">${t}</span>`.repeat(k);e.style.setProperty('--w',-w+'px');e.style.animationDuration=w/60+'s'}
+ $('#ban').classList.toggle('still',still);$('#hold').setAttribute('aria-label',still?'Start the banner':'Stop the banner');$('#hold').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${still?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`;
 }
+function home(){
+ const n=now(), c=ALL.filter(c=>saved.has(c.id)&&!over(c,n))[0], u=said().length;
+ $('#p-home').innerHTML=`<h1>Florida Fire and EMS Conference guide</h1>${c?`<a class="tile wide next" href="#${esc(c.id)}"><b>${c.d===n.d&&c.s<=n.m?'Now':'Next'}: ${esc(c.c)}</b><span>${c.d===n.d?'':DAYS[c.d].slice(0,3)+', '}${span(c)}, ${where(c)}</span></a>`:''}
+ <a class="tile wide" href="#classes"><img src="${ART('close-1-1+2')}" alt=""><b>Classes</b><span>Times, places and directions</span></a>
+ <a class="tile wide" href="#map"><img src="${ART('map')}" alt=""><b>Interactive map</b><span>Buildings and bathrooms</span></a>
+ <a class="tile" href="#events">${CAL}<b>Events</b><span>The whole week</span></a>
+ <a class="tile" href="#updates">${HORN}<b>Updates</b><span>${u?u+(u===1?' announcement':' announcements'):'Announcements'}</span></a>
+ <a class="tile" href="#lunch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.500 1.500-3.500 4-3.500 7.500V14H17"/></svg><b>Lunch</b><span>Times and place</span></a>
+ <a class="tile red" href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.900 6.300.700-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.700z"/></svg><b>Review</b><span>Leave a review</span></a>${UP.follow?`<a class="tile follow" href="${esc(UP.follow)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-7.500H16l.500-3h-3V8.700c0-.900.400-1.700 1.700-1.700h1.500V4.200c-.700-.100-1.500-.200-2.300-.200-2.400 0-3.900 1.500-3.900 4.100v2.400H8v3h2.500V21z"/></svg><b>Follow us on social media for more!</b></a>`:''}`;
+}
+const evRow=(e,d)=>`<div class="ev"><time>${e.e?clock(e.s)+'<br>to '+clock(e.e):clock(e.s)}</time><div><b>${esc(e.t)}</b><span>${d?DAYS[e.d]+(e.p?', ':''):''}${esc(e.p)}</span>${e.more?`<p>${esc(e.more)}</p>`:''}${/\d+ .*\b(Dr|Drive|Rd|Road|St|Street|Ave|Blvd|Way)\b/.test(e.p)?`<a href="${go(e.p)}" target="_blank" rel="noopener">Directions</a>`:''}</div></div>`;
+let evDay=0;
+function events(){
+ const n=now(), W=[4,5,6,7,8];evDay||=W.includes(n.d)?n.d:4;const l=UP.events.filter(e=>e.d===evDay).sort((a,b)=>a.s-b.s||a.e-b.e), k=ALL.filter(c=>c.d===evDay).length;
+ $('#p-events').innerHTML=sub('Events')+`<div class="days" role="group" aria-label="Day">${W.map(d=>`<button data-ev="${d}" aria-pressed="${d===evDay}" aria-label="${DAYS[d]}, January ${d}">${DAYS[d].slice(0,3)}<b>${d}</b></button>`).join('')}</div>
+ <h2>${DAYS[evDay]}, January ${evDay}</h2><div class="lines">${k?`<a class="ev" href="#classes" data-open="${evDay}"><time>8:00 AM<br>to 5:00 PM</time><div>Hands-on classes<span>Training Center, ${k} classes. See them all.</span></div></a>`:''}${l.map(e=>evRow(e)).join('')||(k?'':'<div>Nothing listed for this day yet.</div>')}</div>
+ <a class="btn" style="margin-top:12px" href="${full()}" target="_blank" rel="noopener">Full conference schedule (PDF)</a><p class="sample">These are the main events. The conference may change its schedule.</p>
+ <h2>Getting there</h2><div class="lines"><a href="${go('11104 Curry Ford Road, Orlando, FL 32828')}" target="_blank" rel="noopener">Training Center<span>Hands-on classes, Monday and Tuesday<br>11104 Curry Ford Road, Orlando 32828</span></a><a href="${go('Orange County Convention Center South Concourse, 9899 International Drive, Orlando, FL 32819')}" target="_blank" rel="noopener">Convention Center, South Concourse<span>Registration, sessions and tradeshow<br>9899 International Drive, Orlando 32819</span></a></div>`;
+}
+function updates(){
+ const l=said(), e=soon();
+ $('#p-updates').innerHTML=sub('Updates')+`<h2>Announcements</h2>${l.length?`<div class="lines">${l.map(n=>`<div><b>${esc(n.t)}</b>${n.d?`<span>${DAYS[n.d]}, January ${n.d}</span>`:''}</div>`).join('')}</div>`:'<p class="lunch" style="margin-top:0">Nothing new right now.</p>'}${e.length?`<h2>Coming up</h2><div class="lines">${e.map(x=>evRow(x,true)).join('')}</div>`:''}<a class="btn" style="margin-top:12px" href="#events">See all events</a>${UP.follow?`<h2>Social media</h2><div class="lines"><a href="${esc(UP.follow)}" target="_blank" rel="noopener">Follow us for more<span>Florida Fire Chiefs' Association on Facebook</span></a></div>`:''}`;
+}
+function lunch(){
+ const eat=UP.lunch.length?ALL.filter(lunchOf):[];
+ $('#p-lunch').innerHTML=sub('Lunch')+`<p class="lunch">${LUNCH}</p><a class="btn" style="margin-top:12px" href="#map/5">Show the CPAT Building</a>${OPEN.map(d=>[d,eat.filter(c=>c.d===d)]).filter(x=>x[1].length).map(([d,l])=>`<h2>${DAYS[d]}, January ${d}</h2><div class="lines">${l.sort((a,b)=>lunchOf(a).s-lunchOf(b).s).map(c=>`<div class="ev"><time>${clock(lunchOf(c).s)}<br>to ${clock(lunchOf(c).e)}</time><div><b>${esc(c.c)}</b></div></div>`).join('')}</div>`).join('')||'<p class="sample">Lunch times for each class will be posted here.</p>'}`;
+}
+function review(){
+ const u=UP.review.all||'', in_=EMBED&&u.startsWith('https://docs.google.com/');if($('#p-review').dataset.u===u)return;$('#p-review').dataset.u=u; // keep a half-filled form
+ $('#p-review').innerHTML=(u&&in_?sub('Leave a review').replace('</div>',`<a style="margin-left:auto" href="${esc(u)}" target="_blank" rel="noopener">Full page</a></div>`)+`<iframe src="${esc(u)}?embedded=true" title="Conference review form"></iframe>`:sub('Leave a review')+(u?`<p class="lunch">One form covers every class and the conference.</p><a class="btn red" style="margin-top:12px" href="${esc(u)}" target="_blank" rel="noopener">Open the review form</a>`:'<p class="lunch">The review form will be posted here.</p>'));
+}
+const PAGES={home,events,updates,lunch,review};let tab='home';
 function show(){
  let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch{}
  const c=ALL.find(c=>c.id===id), was=$('#one').hidden;
- if(c&&was)back=scrollY;
- const tab=/^map(\/|$)/.test(id)?'map':id==='updates'?'updates':'all';
- $('#one').hidden=!c;$('#all').hidden=!!c||tab!=='all';$('#map').hidden=tab!=='map';$('#updates').hidden=tab!=='updates';
- document.querySelectorAll('.tabs a').forEach((a,i)=>i===['all','map','updates'].indexOf(tab)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.style.overflow=tab==='map'?'hidden':'';
- if(tab==='map'){scrollTo(0,0);return mapPage(id.slice(4))}if(tab==='updates'){updates();return scrollTo(0,0)}
- if(c){one(c);scrollTo(0,0);$('#one h1').focus({preventScroll:true})}else{list();if(!was)scrollTo(0,back)}
+ if(c&&!$('#all').hidden)back=scrollY;
+ tab=c?'one':/^map(\/|$)/.test(id)?'map':id==='classes'?'all':PAGES[id]?id:'home';
+ for(const k of ['one','all','map',...Object.keys(PAGES)])$((PAGES[k]?'#p-':'#')+k).hidden=k!==tab;
+ document.body.classList.toggle('sub',tab!=='home');if($('#big').open)$('#big').close();
+ const at=['home',tab==='one'||tab==='all'?tab:'all','map','events','updates'].indexOf(tab);document.querySelectorAll('.tabs a').forEach((a,i)=>i===at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.style.overflow=tab==='map'?'hidden':'';
+ banner();
+ if(tab==='map'){scrollTo(0,0);mapPage(id.slice(4))}
+ else if(c){one(c);scrollTo(0,0);$('#one h1').focus({preventScroll:true})}
+ else if(tab==='all'){list();scrollTo(0,was?0:back)}
+ else{PAGES[tab]();scrollTo(0,0)}
+ more();
 }
+addEventListener('scroll',more,{passive:true});addEventListener('resize',more);
+document.addEventListener('click',e=>{
+ const h=e.target.closest('[data-home]');if(h){e.preventDefault();if(location.hash)history.pushState(null,'',location.pathname+location.search);return show()}
+ const o=e.target.closest('[data-open]');if(o){day=+o.dataset.open;mine=false;$('#q').value=''}
+ const g=$('#big');if(e.target===g||e.target.closest('#big button'))return g.close();
+ const b=e.target.closest('[data-big]');if(b){const c=ALL.find(c=>c.id===decodeURIComponent(location.hash.slice(1))),a=c.at[b.dataset.big];g.innerHTML=`<button aria-label="Close">&times;</button><h2>${P[a.p][0]}${floor(a)?', '+floor(a).toLowerCase():''}</h2><div>${model(a)}</div>`;g.showModal();return}
+ if(e.target.closest('#more')){const p=$('#more').to;p?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:p.matches('.how')?'center':'start'});return}
+ if(e.target.closest('#hold')){still=!still;return banner()}
+ const v=e.target.closest('[data-ev]');if(v){evDay=+v.dataset.ev;events();$(`[data-ev="${evDay}"]`).focus()}
+});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.id)starOn(b,b.dataset.id);
  else if(b.dataset.day){day=+b.dataset.day;mine=false;$('#q').value='';list();scrollTo(0,0);$(`[data-day="${day}"]`).focus()}
  else if(b.id==='mine'){mine=!mine;list();scrollTo(0,0)}});
-$('#one').addEventListener('click',e=>{if(e.target.closest('.nav a')){e.preventDefault();history.pushState(null,'',location.pathname+location.search);show()}});
 $('#q').addEventListener('input',()=>{list();scrollTo(0,0)});
 addEventListener('hashchange',show);addEventListener('popstate',show);
 let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;const c=ALL.find(c=>'#'+encodeURIComponent(c.id)===location.hash||'#'+c.id===location.hash);if(c)document.querySelectorAll('#one .map').forEach((m,i)=>m.outerHTML=map(c.at[i]))}});
-document.querySelector('.tabs a').addEventListener('click',e=>{e.preventDefault();if(location.hash)history.pushState(null,'',location.pathname+location.search);back=0;show()});
-if(location.protocol.startsWith('http'))liveUpdates('updates.txt',()=>{if(!$('#updates').hidden)updates();else if(!$('#all').hidden)list();else if(!$('#map').hidden)pinUp(),paint()});
-setInterval(()=>{if(!$('#all').hidden&&!document.activeElement?.closest('.row'))list()},60000);
+if(location.protocol.startsWith('http'))liveUpdates('updates.txt',()=>{banner();if(PAGES[tab])PAGES[tab]();else if(tab==='all')list();else if(tab==='map')pinUp(),paint()});
+setInterval(()=>{banner();if(!$('#all').hidden&&!document.activeElement?.closest('.row'))list()},60000);
 show();
 }
 </script>

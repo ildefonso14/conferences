@@ -1,6 +1,30 @@
 # Conference updates. Lunch times, announcements and review links. Both pages read this file.
 # lunch | 4 or 5 or all | 11:30 | 12:15 | class name
-# news | 4 to 8 or all | what to announce
+# news | 4 to 8 or all | what to announce (to 6 08:00 shows it until Wednesday the 6th at 8 AM)
 # review | class name or all | https://forms.gle/...
 # toilet | name | left top (on the 1448 by 636 map)
-review | all | https://forms.gle/neqscMV3uFoMaKo29
+news | to 6 08:00 | Join us Tuesday evening at The Pub at Pointe Orlando for our annual Ice Breaker! January 5, 6 PM to 8 PM. 9101 International Dr #1003, Orlando, FL 32819
+# follow | link to a Facebook or Instagram page, shown on the home page
+follow | https://www.facebook.com/FlFireChiefsAssociation
+review | all | https://docs.google.com/forms/d/e/1FAIpQLSc48o2D527YePPGUsoPJi02gQEcAXCVkpoFd2L8JZBLzuIQVg/viewform
+# event | 4 to 8 | start | end or - | name | place | banner or - (banner shows it in the rolling banner) | more details, if any
+# From the conference's own schedule dated December 31, 2026. Check it again before January 4.
+event | 4 | 08:00 | 17:00 | Registration open | Convention Center, South Foyer
+event | 5 | 07:30 | 17:00 | Registration open | Convention Center, South Foyer
+event | 5 | 08:30 | 17:30 | Free class: Resuscitate Florida: High-Performance CPR | Convention Center, S330-EF
+event | 5 | 08:30 | 17:30 | Free class: Emergency Airway Management | Convention Center, S330-GH
+event | 5 | 18:00 | 20:00 | Annual Ice Breaker | The Pub at Pointe Orlando, 9101 International Dr #1003, Orlando, FL 32819 | banner | Enjoy hors d’oeuvres, reconnect with familiar faces, and make new connections with fire and EMS professionals from across the state. Drink tickets are included with paid conference registration and will be distributed at check-in. A cash bar will also be available throughout the evening.
+event | 6 | 07:30 | 17:00 | Registration open | Convention Center, South Foyer
+event | 6 | 08:00 | 09:45 | Opening Ceremony and FFCA Awards | Convention Center, S330-EFGH | banner
+event | 6 | 10:00 | 11:45 | Keynote: Fire Service Success: The Basics | Convention Center, S330-EFGH | banner
+event | 6 | 12:00 | 17:00 | Tradeshow open | Convention Center, Exhibit Hall | banner
+event | 7 | 07:30 | 17:00 | Registration open | Convention Center, South Foyer
+event | 7 | 09:00 | 10:00 | Keynote: Fire Chief and Officer Survival in 2027 | Convention Center, S330-EF | banner
+event | 7 | 09:00 | 17:00 | PIO Symposium | Convention Center, S230-CDE
+event | 7 | 10:00 | 17:00 | Tradeshow open | Convention Center, Exhibit Hall | banner
+event | 8 | 07:30 | 12:00 | Registration open | Convention Center, South Foyer
+event | 8 | 08:30 | 14:00 | Pre-Hospital Blood Management | Convention Center, S230-CD
+event | 8 | 09:00 | 10:00 | Hot Topics Forum: Aging Fast, Responding Faster | Convention Center, Exhibit Hall
+event | 8 | 09:00 | 13:00 | Tradeshow open | Convention Center, Exhibit Hall | banner
+event | 8 | 10:00 | 12:00 | National Gatekeeper Suicide Prevention Training | Convention Center, S230-A
+event | 8 | 10:15 | 11:45 | Hot Topics Forum: Image Management | Convention Center, Exhibit Hall
