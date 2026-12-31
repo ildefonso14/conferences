@@ -18,7 +18,7 @@ button{cursor:pointer;border:0;background:none}
 .top{background:#121013;color:#fff;border-bottom:3px solid #c31f3c}
 .wrap{max-width:560px;margin:0 auto}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
-.top a{display:block;border-radius:6px}.top img{display:block;height:50px}.host{display:flex;align-items:center;gap:8px;color:#cfc9cd;font-size:15px;font-weight:600;white-space:nowrap}.top .host img{height:38px}body.sub .top .wrap{padding:7px 16px}body.sub .top img{height:42px}body.sub .host img{height:34px}[hidden]{display:none!important}
+.top a{display:block;border-radius:6px}.top img{display:block;height:50px}.top .host{display:flex;align-items:center;gap:8px;margin:-4px -8px;padding:4px 8px;color:#cfc9cd;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}.top .host img{height:38px}body.sub .top .wrap{padding:7px 16px}body.sub .top img{height:42px}body.sub .host img{height:34px}[hidden]{display:none!important}
 .tools{position:sticky;top:0;z-index:2;background:#f4f2ed;box-shadow:0 1px 0 #d9d5cd}
 .tools .wrap{padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .days{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
@@ -109,7 +109,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="#" data-home aria-label="Home"><img src="art/logo.webp" alt="Florida Fire and EMS Conference"></a><div class="host">Hosted by<img src="art/ocfrd.webp" alt="Orange County Fire Rescue"></div></div></header>
+<header class="top"><div class="wrap"><a href="#" data-home aria-label="Home"><img src="art/logo.webp" alt="Florida Fire and EMS Conference"></a><a class="host" href="https://www.ocfrdtraining.com/" target="_blank" rel="noopener" aria-label="Hosted by Orange County Fire Rescue. Opens the OCFRD training homepage in a new page">Hosted by<img src="art/ocfrd.webp" alt=""></a></div></header>
 <div class="ban" id="ban" role="region" aria-label="Announcements" hidden><div class="wrap"><a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 5V5l-8 5H4zM18.500 9a4 4 0 0 1 0 6"/></svg><span id="roll"></span></a></div></div>
 <main class="wrap" id="p-home" hidden></main>
 <div id="all" hidden>
